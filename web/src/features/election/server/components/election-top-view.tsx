@@ -207,8 +207,9 @@ export function ElectionTopView({ phase, questionsSlug }: Props) {
 
       <DisclaimerBar>
         本ページは非公式サイトによる整理です。掲載内容は報道および各陣営の公表資料をもとにAIで要約し、人が確認したものです。再選挙の告示前は
-        <strong>11月15日の選挙の出馬表明順</strong>
-        （番号もそのまま）、告示後は<strong>届出順</strong>
+        <strong>出馬表明順</strong>
+        （11月15日の選挙に出た人はそのときの順と番号のまま、再選挙から表明した人はその後に続けます）、告示後は
+        <strong>届出順</strong>
         で並び順を固定します。特定の{noun}
         への投票を呼びかけるものではありません。
       </DisclaimerBar>
@@ -221,7 +222,7 @@ export function ElectionTopView({ phase, questionsSlug }: Props) {
           }
           description={
             isBeforeKokuji
-              ? `11月15日の選挙の${orderLabel}・敬称略。番号も11月15日の選挙のままです。新たな表明があり次第、随時追加します。`
+              ? `${orderLabel}・敬称略。11月15日の選挙に出た人はそのときの順と番号のままで、再選挙から表明した人はその後に続けています。新たな表明があり次第、随時追加します。`
               : `${orderLabel}・敬称略。告示で立候補の届出が締め切られています。`
           }
         />

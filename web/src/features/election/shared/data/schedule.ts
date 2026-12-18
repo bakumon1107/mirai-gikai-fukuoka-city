@@ -8,12 +8,21 @@ import type { ElectionSchedule } from "../types";
  * 異議の申出の期間は11月30日まで。異議の申出がなければ、その後50日以内に行われ、
  * 「1月3日告示・1月17日投開票」が有力視されていた（TNC、11/18）。
  * その後、市選管に異議の申出があり、日程は延期される見通しと報じられた（TNC、11/27）。
+ * 12月14日、市選管は異議の申出（4件のうち取り下げられなかった2件）を
+ * 「選挙無効を判断する理由になり得ない」として棄却した（共同通信）。
+ * 不服があれば21日以内に県選管へ審査を申し立てられ（共同通信）、
+ * 再選挙は最も早い場合で来年2月下旬までに行われる見通し（NHK）。
  * 異議の中身（特定の候補への違反の疑いの主張）は、中立性の観点から掲載しない。
  *
- * 出典: 報道（TNCテレビ西日本、2026年11月18日・11月27日）
+ * 出典: 報道（TNCテレビ西日本 2026年11月18日・11月27日、共同通信 12月14日、NHK 12月14日）
  * https://news.tnc.co.jp/news/articles/NID2026111832908
  * https://news.tnc.co.jp/news/articles/NID2026112733033
- * （11/27の記事にも「1月3日告示、17日投開票が有力視されていた」とあるため、表示の出典はこちらにする）
+ * https://www.tokyo-np.co.jp/article/534749
+ * https://news.web.nhk/newsweb/na/nd-20261214de91326
+ * 表示の出典は、棄却と21日以内の審査の申し立ての両方が書かれている共同通信（東京新聞）にする。
+ * 2月下旬の見通しはNHKにしか書かれていないため、注記の文中に（NHK）と添える
+ * （NHKの記事は公開期間が短く、本文の後半は会員向けで読めないため、リンク先にはしない）。
+ * 注記は告示まで残るので、「来年」のような相対的な書き方はせず年を書く。
  *
  * 市選管が期日を告示したら、次を埋めること。
  * - kokujiAt / voteClosesAt / kokujiLabel / voteDateLabel
@@ -39,14 +48,14 @@ export const ELECTION_SCHEDULE: ElectionSchedule = {
   kokujiAt: null,
   voteClosesAt: null,
   voteClosesNote:
-    "再選挙の期日は、福岡市選挙管理委員会がまだ決めていません。1月3日告示・1月17日投開票が有力視されていましたが、市の選挙管理委員会に異議の申出があり、日程は延期される見通しと報じられています。",
+    "再選挙の期日は、福岡市選挙管理委員会がまだ決めていません。11月15日の選挙に出された異議の申出（取り下げられたものを除く2件）は、12月14日に市の選挙管理委員会が棄却しました。この決定に不服があれば、決定から21日以内に県の選挙管理委員会へ審査を申し立てることができます。再選挙は、最も早い場合で2027年2月下旬までに行われる見通しと報じられています（NHK）。",
   kokujiLabel: "未定",
   voteDateLabel: "未定",
   earlyVotingPeriod: "",
   earlyVotingHours: "",
   earlyVotingPlaces: [],
   earlyVotingNote: "",
-  sourceLabel: "報道（TNCテレビ西日本）",
-  sourceUrl: "https://news.tnc.co.jp/news/articles/NID2026112733033",
+  sourceLabel: "報道（共同通信・東京新聞）",
+  sourceUrl: "https://www.tokyo-np.co.jp/article/534749",
   hiddenAt: null,
 };
