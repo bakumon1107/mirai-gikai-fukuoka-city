@@ -19,7 +19,10 @@ import type { ElectionSchedule } from "../types";
  * https://news.tnc.co.jp/news/articles/NID2026112733033
  * https://www.tokyo-np.co.jp/article/534749
  * https://news.web.nhk/newsweb/na/nd-20261214de91326
- * （棄却と2月下旬の見通しの両方が書かれているため、表示の出典はNHKにする）
+ * 表示の出典は、棄却と21日以内の審査の申し立ての両方が書かれている共同通信（東京新聞）にする。
+ * 2月下旬の見通しはNHKにしか書かれていないため、注記の文中に（NHK）と添える
+ * （NHKの記事は公開期間が短く、本文の後半は会員向けで読めないため、リンク先にはしない）。
+ * 注記は告示まで残るので、「来年」のような相対的な書き方はせず年を書く。
  *
  * 市選管が期日を告示したら、次を埋めること。
  * - kokujiAt / voteClosesAt / kokujiLabel / voteDateLabel
@@ -45,14 +48,14 @@ export const ELECTION_SCHEDULE: ElectionSchedule = {
   kokujiAt: null,
   voteClosesAt: null,
   voteClosesNote:
-    "再選挙の期日は、福岡市選挙管理委員会がまだ決めていません。11月15日の選挙に出された異議の申出（取り下げられたものを除く2件）は、12月14日に市の選挙管理委員会が棄却しました。この決定に不服があれば21日以内に県の選挙管理委員会へ審査を申し立てることができます。再選挙は、最も早い場合で来年2月下旬までに行われる見通しと報じられています。",
+    "再選挙の期日は、福岡市選挙管理委員会がまだ決めていません。11月15日の選挙に出された異議の申出（取り下げられたものを除く2件）は、12月14日に市の選挙管理委員会が棄却しました。この決定に不服があれば、決定から21日以内に県の選挙管理委員会へ審査を申し立てることができます。再選挙は、最も早い場合で2027年2月下旬までに行われる見通しと報じられています（NHK）。",
   kokujiLabel: "未定",
   voteDateLabel: "未定",
   earlyVotingPeriod: "",
   earlyVotingHours: "",
   earlyVotingPlaces: [],
   earlyVotingNote: "",
-  sourceLabel: "報道（NHK）",
-  sourceUrl: "https://news.web.nhk/newsweb/na/nd-20261214de91326",
+  sourceLabel: "報道（共同通信・東京新聞）",
+  sourceUrl: "https://www.tokyo-np.co.jp/article/534749",
   hiddenAt: null,
 };
