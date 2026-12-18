@@ -71,9 +71,18 @@ describe("更新履歴のデータ", () => {
     }
   });
 
-  it("全員にかかった10月28日の分野の追加が、全員の欄にある", () => {
+  it("全員にかかった10月28日の分野の追加が、その時点で掲載していた全員の欄にある", () => {
     for (const candidate of CANDIDATES) {
-      const hasIt = getCandidateUpdates(candidate.id).some(
+      const updates = getCandidateUpdates(candidate.id);
+      // 10月28日より後に掲載を始めた人（再選挙から表明した人など）は対象外
+      const startedAfter = updates.some(
+        (update) =>
+          update.text.startsWith("掲載を開始") && update.date > "2026-10-28"
+      );
+      if (startedAfter) {
+        continue;
+      }
+      const hasIt = updates.some(
         (update) =>
           update.date === "2026-10-28" && update.text.includes("12分野に")
       );

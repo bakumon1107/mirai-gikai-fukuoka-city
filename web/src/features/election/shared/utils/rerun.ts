@@ -4,7 +4,7 @@ import { isWithdrawn } from "./withdrawal";
 
 /**
  * 再選挙への出馬の意向が確認できた人。特設トップ・争点の比較・人数はこちらを使う。
- * 並び順と番号は元の配列（11月15日の選挙の表明順）のまま。
+ * 並び順と番号は元の配列のまま（11月15日の選挙の表明順。再選挙から表明した人はその後に続く）。
  */
 export function filterRerunCandidates<
   T extends Pick<Candidate, "withdrawal" | "rerun">,
