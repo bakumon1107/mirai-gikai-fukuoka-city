@@ -1,10 +1,7 @@
 import * as fs from "node:fs";
 import * as path from "node:path";
 import { fileURLToPath } from "node:url";
-import type {
-  JimuJigyoData,
-  KpiItem,
-} from "../../../web/src/features/jimu-jigyo/shared/types/jimu-jigyo";
+import type { JimuJigyoData } from "../../../web/src/features/jimu-jigyo/shared/types/jimu-jigyo";
 
 /**
  * R7 で新しく取り込む事業（R6 までに取り込んでいないもの）に、過年度の点検シート
@@ -48,31 +45,6 @@ export type HistorySheet = {
 };
 
 const normalizeName = (s: string) => s.normalize("NFKC").replace(/\s/g, "");
-
-// R7 シートに載っている年度（R6・R7）は R7 シートの値だけを使う。過年度シートの
-// 同じ年度の目標・達成率は目標の置き方が違うことがあり、混ぜると比較が崩れる
-const CUTOFF_REIWA = 6;
-
-function keepOlderYears<T extends Record<string, unknown> | undefined>(
-  values: T
-): T {
-  if (!values) return values;
-  return Object.fromEntries(
-    Object.entries(values).filter(([k]) => {
-      const m = /^R(\d+)$/.exec(k);
-      return m && Number(m[1]) < CUTOFF_REIWA;
-    })
-  ) as T;
-}
-
-function trimKpis(kpis: KpiItem[] | undefined): KpiItem[] | undefined {
-  return kpis?.map((k) => ({
-    ...k,
-    目標: keepOlderYears(k.目標),
-    実績: keepOlderYears(k.実績),
-    達成率: keepOlderYears(k.達成率),
-  }));
-}
 
 function readJson<T>(file: string): T {
   return JSON.parse(fs.readFileSync(file, "utf-8")) as T;
@@ -153,11 +125,9 @@ function main() {
         year,
         name: sheet.事業名,
         kpi_only: kpiOnly,
-        指標: sheet.指標 && {
-          ...sheet.指標,
-          活動指標: trimKpis(sheet.指標.活動指標),
-          成果指標: trimKpis(sheet.指標.成果指標),
-        },
+        // どの年度を補うか（当年度シートに載る年度の目標・達成率は補わない等）は
+        // mergeWithHistory が決める
+        指標: sheet.指標,
         ...(kpiOnly ? {} : { 事業費_千円: sheet.事業費_千円 }),
       });
     }

@@ -12,17 +12,34 @@ function reiwaNum(key: string): number | null {
   return m ? Number(m[1]) : null;
 }
 
-/** 年度キー（R6 等）ごとに、新しい値を優先し、空（null/undefined）なら過去の値で補う */
+/**
+ * 目標・達成率を過去分から補うのは、当年度シートの KPI が載せている最も古い年度
+ * より前の年だけ。当年度シートが載せている年度（空欄を含む）は当年度シートの値を
+ * 使う。年度ごとに目標の置き方が違うことがあり、同じ年度の達成率を混ぜると比較が
+ * 崩れるため。実績は年度ごとに一つの事実なので、空欄ならどの年度でも補う
+ */
+function kpiCutoff(kpi: KpiItem): number {
+  const years = [
+    ...Object.keys(kpi.実績 ?? {}),
+    ...Object.keys(kpi.達成率 ?? {}),
+  ]
+    .map(reiwaNum)
+    .filter((n): n is number => n !== null);
+  return years.length > 0 ? Math.min(...years) : Number.POSITIVE_INFINITY;
+}
+
+/** 年度キー（R5 等）が cutoff より古いものだけ、空（null/undefined）なら過去の値で補う */
 function mergeYearValues<T extends YearValues>(
   current: T | undefined,
-  previous: T | undefined
+  previous: T | undefined,
+  cutoff: number
 ): T | undefined {
   if (!previous) return current;
-  if (!current) return previous;
-  const merged: YearValues = { ...current };
+  const merged: YearValues = { ...(current ?? {}) };
   for (const [key, value] of Object.entries(previous)) {
+    const n = reiwaNum(key);
     // 最終年度・最終年度目標値などは当年度シートの値だけを使う
-    if (reiwaNum(key) === null) continue;
+    if (n === null || n >= cutoff) continue;
     if (merged[key] === null || merged[key] === undefined) {
       merged[key] = value;
     }
@@ -41,11 +58,12 @@ function mergeKpis(
   return current.map((kpi) => {
     const prev = prevByName.get(normalizeKpiName(kpi.内容));
     if (!prev) return kpi;
+    const cutoff = kpiCutoff(kpi);
     return {
       ...kpi,
-      目標: mergeYearValues(kpi.目標, prev.目標),
-      実績: mergeYearValues(kpi.実績, prev.実績),
-      達成率: mergeYearValues(kpi.達成率, prev.達成率),
+      目標: mergeYearValues(kpi.目標, prev.目標, cutoff),
+      実績: mergeYearValues(kpi.実績, prev.実績, Number.POSITIVE_INFINITY),
+      達成率: mergeYearValues(kpi.達成率, prev.達成率, cutoff),
     };
   });
 }

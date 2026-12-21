@@ -82,7 +82,8 @@ export async function loadJimuJigyoList(
     return [{ ...jimuData, id: item?.slug ?? fy.item_id, analysis }];
   });
 
-  cache.set(year, records);
+  // 0 件はキャッシュしない（取込前にアクセスされても、取込後に読み直せるように）
+  if (records.length > 0) cache.set(year, records);
   return records;
 }
 

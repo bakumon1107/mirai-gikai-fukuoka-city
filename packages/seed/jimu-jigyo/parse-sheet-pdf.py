@@ -146,7 +146,13 @@ def num_or_none(s):
     try:
         return int(float(t))
     except ValueError:
-        return None
+        pass
+    # 1つの事業費欄に内訳が「15070（センター）16855（推進事業）…」と並ぶ様式は合計する
+    part = r"(-?[0-9]+)（[^）]*）"
+    parts = re.findall(part, t)
+    if parts and re.sub(part, "", t) == "":
+        return sum(int(p) for p in parts)
+    return None
 
 
 # 数値＋短い単位。「78,427台/12ｈ」のような「/時間」付きの単位も数値として読む
@@ -172,6 +178,8 @@ def kpi_value(s):
     m = UNIT_RE.match(t2)
     if m:
         unit = m.group(2)
+        # 「万人」等の桁付き単位も数値部分だけにする。同じ指標の中では単位が揃って
+        # いるので推移の比較は崩れない（文字列で残すとグラフが出なくなる）
         v = float(m.group(1))
         # 単位（%・人・件 等）は指標名側に含まれるので数値として保持する
         # （analysis.ts の toNum は "52.9%" を数値化できないため）
@@ -460,7 +468,8 @@ def parse_budget(t, n):
     cur = flat[cur_start + 1 : prev_start]
     meisai = []
     cur_vals = {lab: pick(cur, lab) for lab in ("歳出", "特定財源", "一般財源")}
-    if cur_vals["歳出"]:
+    # 空欄（「－」等）の当年度は 0 にせず行ごと出さない（前年度・翌年度と同じ扱い）
+    if cur_vals["歳出"] and num_or_none(cur_vals["歳出"][0]) is not None:
         meisai.append(
             {
                 "年度": f"R{n}",

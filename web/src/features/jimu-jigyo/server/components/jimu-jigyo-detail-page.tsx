@@ -168,7 +168,10 @@ export function JimuJigyoDetailPage({ record, basePath, year }: Props) {
                 {(() => {
                   const years = Object.keys(kpi.実績 ?? {})
                     .filter((k) => /^R\d+$/.test(k))
-                    .sort() as import("../../shared/types/jimu-jigyo").ReiwaYear[];
+                    // 文字列順だと R10 が R9 より前になるので数値で並べる
+                    .sort(
+                      (a, b) => Number(a.slice(1)) - Number(b.slice(1))
+                    ) as import("../../shared/types/jimu-jigyo").ReiwaYear[];
                   const lastYear = years.at(-1);
                   const nextYearKey = lastYear
                     ? (`R${Number(lastYear.slice(1)) + 1}` as import("../../shared/types/jimu-jigyo").ReiwaYear)

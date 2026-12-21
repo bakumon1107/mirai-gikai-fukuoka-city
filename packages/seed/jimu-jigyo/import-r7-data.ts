@@ -226,6 +226,15 @@ async function main() {
     (existing as ExistingItem[]).map((it) => [it.item_code, it])
   );
   const matchByName = new Map(matching.map((m) => [m.r7_name, m]));
+  // R6（2024）行。raw_data は R6 時点の本文（初回の取込でここへ退避する）
+  const prevRows = (await must(
+    "load R6 fiscal years",
+    supabase
+      .from("jimu_jigyo_fiscal_years")
+      .select("item_id, raw_data")
+      .eq("fiscal_year", PREV_FISCAL_YEAR)
+  )) as { item_id: string; raw_data: unknown }[];
+  const prevRowByItem = new Map(prevRows.map((r) => [r.item_id, r]));
 
   // ── 事前チェック（dry-run でも必ず通す） ──
   const problems: string[] = [];
@@ -294,8 +303,13 @@ async function main() {
       : insertedByName.get(`${bureauCode}\u0000${data.事業名}`);
     // R6 までの事業は DB の raw_data（R3〜R6 を持つ）、R7 で新しく加わった事業は
     // 過年度シートで補う（再実行時も DB の raw_data ではなく同じ材料から作り直す）
+    // R6 までの事業の過去分は R6 行に退避した本文から取る（items.raw_data は初回の
+    // 取込で R7 に上書きされるので、再実行時に使うと古い合成結果を持ち込む）
+    const prevRaw = prev
+      ? (prevRowByItem.get(prev.id)?.raw_data ?? prev.raw_data)
+      : null;
     const merged = m
-      ? mergeWithHistory(data, (prev?.raw_data as JimuJigyoData | null) ?? null)
+      ? mergeWithHistory(data, (prevRaw as JimuJigyoData | null) ?? null)
       : (history[data.事業名] ?? []).reduce(
           (acc, sheet) => mergeWithHistory(acc, sheet),
           data
@@ -337,7 +351,11 @@ async function main() {
   console.log(
     `分析文: ${plan.length - missingAnalysis.length} 件あり / 未作成 ${missingAnalysis.length} 件`
   );
-  const noPrevRow = (existing as ExistingItem[]).filter((it) => it.raw_data);
+  // 実際に更新するのは、R6 行があって raw_data が空のものだけ
+  const noPrevRow = (existing as ExistingItem[]).filter((it) => {
+    const row = prevRowByItem.get(it.id);
+    return it.raw_data && row && row.raw_data == null;
+  });
   console.log(`R6 行への本文退避: 対象 ${noPrevRow.length} 事業`);
 
   if (problems.length > 0) {
