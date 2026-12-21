@@ -149,7 +149,10 @@ def num_or_none(s):
         return None
 
 
-UNIT_RE = re.compile(r"^(-?[0-9]+(?:\.[0-9]+)?)\s*([^\d（(）)\s]{0,4})$")
+# 数値＋短い単位。「78,427台/12ｈ」のような「/時間」付きの単位も数値として読む
+UNIT_RE = re.compile(
+    r"^(-?[0-9]+(?:\.[0-9]+)?)\s*([^\d（(）)\s]{0,4}(?:/[0-9]{0,3}[^\d\s/]{1,2})?)$"
+)
 
 
 def kpi_value(s):
@@ -225,7 +228,9 @@ def rows_after(t, needle, col=1, stop=None):
 
 
 def label_value(rows, label):
-    """first row whose first non-empty cell == label; return next non-empty cell"""
+    """label の右にある値セルを返す。結合セル（None）は飛ばし、空文字のセルに
+    当たったら空欄として None を返す（その先の縦書きラベル「果」「指標」等を
+    値として拾わないため）"""
     for row in rows:
         cells = [c for c in row if c not in (None, "")]
         if not cells:
@@ -233,8 +238,9 @@ def label_value(rows, label):
         for idx, c in enumerate(row):
             if c is not None and join_flat(c) == label:
                 for c2 in row[idx + 1 :]:
-                    if c2 not in (None, ""):
-                        return c2
+                    if c2 is None:
+                        continue
+                    return c2 if c2 != "" else None
                 return None
     return None
 
@@ -358,9 +364,10 @@ def parse_kpis(t):
                 )
                 tg, ac, rt = g
                 k1, k2, k3 = cols["keys"]
-                r8 = kpi_value(cell(tg, cols["y3"])) or kpi_value(
-                    cell(ac, cols["y3"])
-                )
+                # 目標 0 を落とさないよう、None のときだけ実績行の同じ列で補う
+                r8 = kpi_value(cell(tg, cols["y3"]))
+                if r8 is None:
+                    r8 = kpi_value(cell(ac, cols["y3"]))
                 fy = final_year(cell(tg, cols["最終年度"]))
                 fv = kpi_value(cell(ac, cols["最終年度"]))
                 vals = [

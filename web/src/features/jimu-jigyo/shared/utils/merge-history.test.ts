@@ -164,7 +164,7 @@ describe("mergeWithHistory", () => {
   });
 
   it("過去分を古い年度へ順に重ねると、新しいシートの値を優先して推移がつながる", () => {
-    const r5Sheet = {
+    const r5Sheet: Pick<JimuJigyoData, "指標" | "事業費_千円"> = {
       指標: {
         活動指標: [
           {
@@ -174,7 +174,7 @@ describe("mergeWithHistory", () => {
         ],
       },
     };
-    const kpi = [r6, r5Sheet].reduce(
+    const kpi = [r6, r5Sheet].reduce<JimuJigyoData>(
       (acc, prev) => mergeWithHistory(acc, prev),
       r7
     ).指標?.活動指標?.[0];

@@ -240,9 +240,13 @@ async function main() {
     if (!names.has(m.r7_name))
       problems.push(`matching の R7 事業名が JSON にない: ${m.r7_name}`);
   }
-  const missingAnalysis = r7Items.filter(
-    ({ data }) => !analysisTexts[data.事業名]
-  );
+  // kpi / budget / efficiency の3つとも空でない文章があるものだけを「作成済み」とする
+  const missingAnalysis = r7Items.filter(({ data }) => {
+    const t = analysisTexts[data.事業名];
+    return !t || [t.kpi, t.budget, t.efficiency].some(
+      (s) => typeof s !== "string" || s.trim() === ""
+    );
+  });
   for (const n of Object.keys(history)) {
     if (!names.has(n)) problems.push(`history の事業名が JSON にない: ${n}`);
     if (matchByName.has(n))
@@ -267,12 +271,26 @@ async function main() {
     (existing as ExistingItem[]).map((it) => it.slug).filter(Boolean)
   );
 
+  // 前回の実行で新規作成済みの R7 事業（再実行時に二重作成しないため）
+  const matchedCodes = new Set(matching.map((m) => m.item_code));
+  const insertedByName = new Map<string, ExistingItem>();
+  for (const it of existing as ExistingItem[]) {
+    if (matchedCodes.has(it.item_code)) continue;
+    const key = `${it.bureau_code}\u0000${it.item_name}`;
+    if (insertedByName.has(key))
+      problems.push(`同じ局・事業名の事業が DB に複数: ${it.item_name}`);
+    insertedByName.set(key, it);
+  }
+
   const plan = r7Items.map(({ bureauCode, data }) => {
     const m = matchByName.get(data.事業名);
-    const prev = m ? byCode.get(m.item_code) : undefined;
-    // 既存事業は DB の raw_data（R3〜R6 を持つ）、新規事業は過年度シートで補う
-    const merged = prev
-      ? mergeWithHistory(data, (prev.raw_data as JimuJigyoData | null) ?? null)
+    const prev = m
+      ? byCode.get(m.item_code)
+      : insertedByName.get(`${bureauCode}\u0000${data.事業名}`);
+    // R6 までの事業は DB の raw_data（R3〜R6 を持つ）、R7 で新しく加わった事業は
+    // 過年度シートで補う（再実行時も DB の raw_data ではなく同じ材料から作り直す）
+    const merged = m
+      ? mergeWithHistory(data, (prev?.raw_data as JimuJigyoData | null) ?? null)
       : (history[data.事業名] ?? []).reduce(
           (acc, sheet) => mergeWithHistory(acc, sheet),
           data
@@ -293,6 +311,17 @@ async function main() {
 
   const matched = plan.filter((p) => p.prev);
   const created = plan.filter((p) => !p.prev);
+  const loggedItemIds = new Set(
+    (
+      await must(
+        "load matching logs",
+        supabase
+          .from("jimu_jigyo_matching_logs")
+          .select("item_id")
+          .eq("fiscal_year", FISCAL_YEAR)
+      )
+    )?.map((l) => l.item_id)
+  );
   console.log(`📂 ${DATA_DIR}`);
   console.log(
     `R7 個票 ${plan.length} 件 / 既存事業に紐付け ${matched.length} 件 / 新規作成 ${created.length} 件`
@@ -429,7 +458,9 @@ async function main() {
           `update item ${p.itemCode}`,
           supabase.from("jimu_jigyo_items").update(itemFields).eq("id", itemId)
         );
-        await must(
+        // R6 までの事業に紐付けたときだけ記録する（再実行では重ねて記録しない）
+        if (p.match && !loggedItemIds.has(itemId))
+          await must(
           `matching log ${p.itemCode}`,
           supabase.from("jimu_jigyo_matching_logs").insert({
             fiscal_year: FISCAL_YEAR,

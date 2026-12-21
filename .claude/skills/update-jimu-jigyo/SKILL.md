@@ -43,7 +43,7 @@ R7 で新しく取り込む事業は DB に過去の raw_data がないので、
 ### PDFの構造化（parse-sheet-pdf.py）
 
 ```bash
-python3 -P packages/seed/jimu-jigyo/parse-sheet-pdf.py <PDF>...   # pdfplumber が必要。-I だとユーザー site-packages が読めない
+python3 -P packages/seed/jimu-jigyo/parse-sheet-pdf.py <pdf_dir> <out_dir>   # pdf_dir の局別PDFをすべて読む。pdfplumber が必要。-I だとユーザー site-packages が読めない
 ```
 
 - 年度はタイトルの「令和N年度実施分」から読み取り、`jimu-jigyo-r{N}-{局コード}.json` を出力する
