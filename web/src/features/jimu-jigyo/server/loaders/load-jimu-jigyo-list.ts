@@ -45,6 +45,8 @@ function getFiscalYear(year: JimuJigyoYear): number {
 }
 
 const cache = new Map<JimuJigyoYear, JimuJigyoRecord[]>();
+// .in() に並べる item_id の上限（URL が長くなりすぎないように分けて取る）
+const ITEM_ID_CHUNK = 50;
 
 export async function loadJimuJigyoList(
   year: JimuJigyoYear
@@ -59,9 +61,7 @@ export async function loadJimuJigyoList(
   // （item_id を .in() で並べると件数が多い年度で URL が長くなりすぎるため埋め込みで取る）
   const { data: fyRows, error } = await supabase
     .from("jimu_jigyo_fiscal_years")
-    .select(
-      "item_id, analysis_json, raw_data, jimu_jigyo_items!inner(slug, raw_data)"
-    )
+    .select("item_id, analysis_json, raw_data, jimu_jigyo_items!inner(slug)")
     .eq("fiscal_year", fiscalYear);
 
   if (error || !fyRows) {
@@ -69,11 +69,29 @@ export async function loadJimuJigyoList(
     return [];
   }
 
+  // 年度ごとの本文が無い行（本文を年度別に持つ前に取り込んだ年度）だけ、
+  // items.raw_data を取りに行く（両方を毎回読むとデータ量が倍になるため）
+  const missingIds = fyRows
+    .filter((fy) => fy.raw_data == null)
+    .map((fy) => fy.item_id);
+  const itemRaw = new Map<string, unknown>();
+  for (let i = 0; i < missingIds.length; i += ITEM_ID_CHUNK) {
+    const ids = missingIds.slice(i, i + ITEM_ID_CHUNK);
+    const { data: items, error: itemError } = await supabase
+      .from("jimu_jigyo_items")
+      .select("id, raw_data")
+      .in("id", ids);
+    if (itemError) {
+      console.error("Failed to load jimu_jigyo_items:", itemError.message);
+      return [];
+    }
+    for (const it of items ?? []) itemRaw.set(it.id, it.raw_data);
+  }
+
   const records: JimuJigyoRecord[] = fyRows.flatMap((fy) => {
     const item = fy.jimu_jigyo_items;
-    // 年度ごとの本文を優先し、無い年度（R6 以前の取込分）は items.raw_data を使う
     const jimuData = (fy.raw_data ??
-      item?.raw_data ??
+      itemRaw.get(fy.item_id) ??
       null) as unknown as JimuJigyoData | null;
     if (!jimuData?.事業名) return [];
     const analysis =

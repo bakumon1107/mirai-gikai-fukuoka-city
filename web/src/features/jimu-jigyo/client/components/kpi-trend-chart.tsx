@@ -5,21 +5,17 @@ import {
   Line,
   LineChart,
   ReferenceLine,
+  ResponsiveContainer,
   Tooltip,
   XAxis,
   YAxis,
 } from "recharts";
 import type { KpiItem, ReiwaYear } from "../../shared/types/jimu-jigyo";
+import { parseKpiNumber as toNum } from "../../shared/utils/kpi-number";
 
 type Props = {
   kpi: KpiItem;
 };
-
-function toNum(val: unknown): number | null {
-  if (val === null || val === undefined) return null;
-  const n = Number(val);
-  return Number.isNaN(n) ? null : n;
-}
 
 export function KpiTrendChart({ kpi }: Props) {
   const actualYears = Object.keys(kpi.実績 ?? {})
@@ -70,57 +66,61 @@ export function KpiTrendChart({ kpi }: Props) {
   const domainMin = Math.max(0, Math.floor(minVal - padding));
   const domainMax = Math.ceil(maxVal + padding);
 
+  // 幅は親に合わせる（固定幅だとスマートフォンでページ全体が横にはみ出す）
   return (
-    <LineChart
-      width={380}
-      height={160}
-      data={actualData}
-      margin={{ top: 5, right: 60, left: 0, bottom: 5 }}
-    >
-      <CartesianGrid strokeDasharray="3 3" stroke="var(--color-mirai-border)" />
-      <XAxis dataKey="year" tick={{ fontSize: 11 }} />
-      <YAxis
-        tick={{ fontSize: 11 }}
-        width={45}
-        domain={[domainMin, domainMax]}
-        allowDecimals={false}
-        tickFormatter={(v) => Math.round(v).toLocaleString()}
-      />
-      <Tooltip
-        formatter={(v, name) => [
-          Math.round(Number(v)).toLocaleString(),
-          name === "target" ? "次年度目標" : "実績",
-        ]}
-      />
-      {/* 実績ライン（solid） */}
-      <Line
-        dataKey="actual"
-        stroke="var(--color-mirai-text-secondary)"
-        strokeWidth={1.5}
-        dot={{ r: 4, fill: "var(--color-grade-b)" }}
-        name="actual"
-        connectNulls={false}
-      />
-      {/* 次年度目標への点線 */}
-      {hasNextTarget && (
+    <ResponsiveContainer width="100%" height={160}>
+      <LineChart
+        data={actualData}
+        margin={{ top: 5, right: 60, left: 0, bottom: 5 }}
+      >
+        <CartesianGrid
+          strokeDasharray="3 3"
+          stroke="var(--color-mirai-border)"
+        />
+        <XAxis dataKey="year" tick={{ fontSize: 11 }} />
+        <YAxis
+          tick={{ fontSize: 11 }}
+          width={45}
+          domain={[domainMin, domainMax]}
+          allowDecimals={false}
+          tickFormatter={(v) => Math.round(v).toLocaleString()}
+        />
+        <Tooltip
+          formatter={(v, name) => [
+            Number(v).toLocaleString(),
+            name === "target" ? "次年度目標" : "実績",
+          ]}
+        />
+        {/* 実績ライン（solid） */}
         <Line
-          dataKey="target"
-          stroke="var(--color-mirai-text-muted)"
+          dataKey="actual"
+          stroke="var(--color-mirai-text-secondary)"
           strokeWidth={1.5}
-          strokeDasharray="5 3"
-          dot={{ r: 4, fill: "var(--color-mirai-text-muted)" }}
-          name="target"
+          dot={{ r: 4, fill: "var(--color-grade-b)" }}
+          name="actual"
           connectNulls={false}
         />
-      )}
-      {finalTarget !== null && (
-        <ReferenceLine
-          y={finalTarget}
-          stroke="var(--color-grade-d)"
-          strokeDasharray="5 5"
-          label={{ value: "最終目標", position: "right", fontSize: 11 }}
-        />
-      )}
-    </LineChart>
+        {/* 次年度目標への点線 */}
+        {hasNextTarget && (
+          <Line
+            dataKey="target"
+            stroke="var(--color-mirai-text-muted)"
+            strokeWidth={1.5}
+            strokeDasharray="5 3"
+            dot={{ r: 4, fill: "var(--color-mirai-text-muted)" }}
+            name="target"
+            connectNulls={false}
+          />
+        )}
+        {finalTarget !== null && (
+          <ReferenceLine
+            y={finalTarget}
+            stroke="var(--color-grade-d)"
+            strokeDasharray="5 5"
+            label={{ value: "最終目標", position: "right", fontSize: 11 }}
+          />
+        )}
+      </LineChart>
+    </ResponsiveContainer>
   );
 }
