@@ -121,16 +121,25 @@ function buildAnalysis(
 ): JimuJigyoAnalysis {
   const computed = analyzeJimuJigyo(data, YEAR_SLUG);
   if (!texts) return computed;
+  // 文章で「評価できない」とした（unknown に上書きした）ものは、画面のバッジに
+  // 計算上の変化率を出さない
+  const rateFor = (dir: Direction | undefined, rate: number | null) =>
+    dir === "unknown" ? null : rate;
   return {
     kpi: {
       ...computed.kpi,
       direction: texts.kpiDirection ?? computed.kpi.direction,
+      changeRate: rateFor(texts.kpiDirection, computed.kpi.changeRate),
       text: texts.kpi,
     },
     budget: { ...computed.budget, text: texts.budget },
     efficiency: {
       ...computed.efficiency,
       direction: texts.effDirection ?? computed.efficiency.direction,
+      changeRate: rateFor(
+        texts.effDirection,
+        computed.efficiency.changeRate
+      ),
       text: texts.efficiency,
     },
   };
