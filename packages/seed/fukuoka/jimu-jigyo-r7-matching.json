@@ -1,0 +1,450 @@
+[
+  {
+    "item_code": "somu_002",
+    "r6_name": "農山漁村地域など市街化調整区域の活性化",
+    "r7_name": "農山漁村地域など市街化調整区域の活性化",
+    "r7_bureau_code": "somu",
+    "method": "exact"
+  },
+  {
+    "item_code": "somu_004",
+    "r6_name": "産学官民連携による国際競争力強化",
+    "r7_name": "産学官民連携による国際競争力強化",
+    "r7_bureau_code": "somu",
+    "method": "exact"
+  },
+  {
+    "item_code": "somu_006",
+    "r6_name": "国際貢献・国際協力の推進（国際視察・研修受入事業）",
+    "r7_name": "国際視察・研修受入事業",
+    "r7_bureau_code": "somu",
+    "method": "renamed"
+  },
+  {
+    "item_code": "fukushi_003",
+    "r6_name": "バリアフリーのまちづくり推進経費（消費）",
+    "r7_name": "バリアフリーのまちづくり推進経費（消費）",
+    "r7_bureau_code": "fukushi",
+    "method": "exact"
+  },
+  {
+    "item_code": "fukushi_005",
+    "r6_name": "買い物等の生活支援推進事業",
+    "r7_name": "買い物等の生活支援推進事業",
+    "r7_bureau_code": "fukushi",
+    "method": "exact"
+  },
+  {
+    "item_code": "fukushi_007",
+    "r6_name": "地域包括ケアシステム推進事業・地域ケア会議・地域ネットワーク支援事業・在宅医療・介護連携推進事業（分野横断的取組）",
+    "r7_name": "地域包括ケアシステム推進事業、地域ケア会議、在宅医療・介護連携推進事業（分野横断的取組）",
+    "r7_bureau_code": "fukushi",
+    "method": "renamed"
+  },
+  {
+    "item_code": "hoken_001",
+    "r6_name": "オーラルケア28（にいはち）プロジェクト",
+    "r7_name": "オーラルケア２８（にいはち）プロジェクト",
+    "r7_bureau_code": "hoken",
+    "method": "exact"
+  },
+  {
+    "item_code": "hoken_003",
+    "r6_name": "特定保健指導事業・特定保健指導の遠隔実施事業",
+    "r7_name": "特定保健指導事業・特定保健指導の遠隔実施事業",
+    "r7_bureau_code": "hoken",
+    "method": "exact"
+  },
+  {
+    "item_code": "kyouiku_002",
+    "r6_name": "学力パワーアップ総合推進事業（ふれあい学び舎事業）",
+    "r7_name": "学力パワーアップ総合推進事業（ふれあい学び舎事業）",
+    "r7_bureau_code": "kyouiku",
+    "method": "exact"
+  },
+  {
+    "item_code": "kyouiku_004",
+    "r6_name": "学校生活支援事業",
+    "r7_name": "学校生活支援事業",
+    "r7_bureau_code": "kyouiku",
+    "method": "exact"
+  },
+  {
+    "item_code": "kodomo_002",
+    "r6_name": "児童家庭支援センター",
+    "r7_name": "児童家庭支援センター",
+    "r7_bureau_code": "kodomo",
+    "method": "exact"
+  },
+  {
+    "item_code": "kyouiku_005",
+    "r6_name": "特別支援学級整備（自閉症・情緒障がい特別支援学級整備）",
+    "r7_name": "特別支援学級整備（自閉症・情緒障がい特別支援学級整備）",
+    "r7_bureau_code": "kyouiku",
+    "method": "exact"
+  },
+  {
+    "item_code": "kodomo_005",
+    "r6_name": "病児・病後児デイケア事業",
+    "r7_name": "病児・病後児デイケア事業",
+    "r7_bureau_code": "kodomo",
+    "method": "exact"
+  },
+  {
+    "item_code": "kodomo_007",
+    "r6_name": "産前・産後サポート事業",
+    "r7_name": "産前・産後サポート事業",
+    "r7_bureau_code": "kodomo",
+    "method": "exact"
+  },
+  {
+    "item_code": "kodomo_008",
+    "r6_name": "子どもの食と居場所づくり支援事業",
+    "r7_name": "子どもの食と居場所づくり支援事業",
+    "r7_bureau_code": "kodomo",
+    "method": "exact"
+  },
+  {
+    "item_code": "kodomo_009",
+    "r6_name": "子ども習い事応援事業",
+    "r7_name": "子ども習い事応援事業",
+    "r7_bureau_code": "kodomo",
+    "method": "exact"
+  },
+  {
+    "item_code": "kodomo_010",
+    "r6_name": "保育士就職・就労継続支援事業（保育現場の魅力向上支援事業）",
+    "r7_name": "保育士就職・就労継続支援事業（保育現場の魅力向上支援事業）",
+    "r7_bureau_code": "kodomo",
+    "method": "exact"
+  },
+  {
+    "item_code": "juto_003",
+    "r6_name": "生活交通支援",
+    "r7_name": "生活交通支援事業・生活交通支援事業（休廃止対策）",
+    "r7_bureau_code": "juto",
+    "method": "renamed"
+  },
+  {
+    "item_code": "keizai_002",
+    "r6_name": "博多旧市街プロジェクト",
+    "r7_name": "博多旧市街プロジェクト",
+    "r7_bureau_code": "keizai",
+    "method": "exact"
+  },
+  {
+    "item_code": "keizai_003",
+    "r6_name": "福岡城跡復元整備事業",
+    "r7_name": "福岡城跡復元整備事業",
+    "r7_bureau_code": "keizai",
+    "method": "exact"
+  },
+  {
+    "item_code": "keizai_004",
+    "r6_name": "鴻臚館整備・活用事業",
+    "r7_name": "鴻臚館整備・活用事業",
+    "r7_bureau_code": "keizai",
+    "method": "exact"
+  },
+  {
+    "item_code": "keizai_006",
+    "r6_name": "海辺を活かした観光振興事業",
+    "r7_name": "海辺を活かした観光振興事業",
+    "r7_bureau_code": "keizai",
+    "method": "exact"
+  },
+  {
+    "item_code": "keizai_008",
+    "r6_name": "広域連携誘客事業",
+    "r7_name": "広域連携誘客事業",
+    "r7_bureau_code": "keizai",
+    "method": "exact"
+  },
+  {
+    "item_code": "kankyo_002",
+    "r6_name": "次世代自動車の普及に向けた支援事業",
+    "r7_name": "次世代自動車の普及に向けた支援・市有施設への急速充電設備設置",
+    "r7_bureau_code": "kankyo",
+    "method": "renamed"
+  },
+  {
+    "item_code": "keizai_010",
+    "r6_name": "水素関連産業の振興、福岡市水素ステーションの運営、FCモビリティの導入促進、まちづくりへの水素実装",
+    "r7_name": "水素関連産業の振興、福岡市水素ステーションの運営FCモビリティの導入促進、まちづくりへの水素実装",
+    "r7_bureau_code": "keizai",
+    "method": "exact"
+  },
+  {
+    "item_code": "kankyo_004",
+    "r6_name": "プラスチック回収事業",
+    "r7_name": "プラスチック回収事業",
+    "r7_bureau_code": "kankyo",
+    "method": "exact"
+  },
+  {
+    "item_code": "kankyo_005",
+    "r6_name": "プラスチックごみ発生抑制",
+    "r7_name": "プラスチックごみ発生抑制",
+    "r7_bureau_code": "kankyo",
+    "method": "exact"
+  },
+  {
+    "item_code": "shimin_003",
+    "r6_name": "町内会活動支援事業",
+    "r7_name": "町内会活動支援事業",
+    "r7_bureau_code": "shimin",
+    "method": "exact"
+  },
+  {
+    "item_code": "shimin_004",
+    "r6_name": "共創の地域づくり推進事業",
+    "r7_name": "共創の地域づくり推進事業",
+    "r7_bureau_code": "shimin",
+    "method": "exact"
+  },
+  {
+    "item_code": "shimin_005",
+    "r6_name": "避難行動要支援者の避難支援対策",
+    "r7_name": "避難行動要支援者の避難支援対策、要支援者対策の充実・強化",
+    "r7_bureau_code": "shimin",
+    "method": "renamed"
+  },
+  {
+    "item_code": "shimin_007",
+    "r6_name": "避難所運営体制の強化",
+    "r7_name": "避難所運営体制の強化",
+    "r7_bureau_code": "shimin",
+    "method": "exact"
+  },
+  {
+    "item_code": "shimin_009",
+    "r6_name": "モラル・マナー向上市民啓発事業",
+    "r7_name": "モラル・マナー向上市民啓発事業",
+    "r7_bureau_code": "shimin",
+    "method": "exact"
+  },
+  {
+    "item_code": "nousui_002",
+    "r6_name": "農福連携推進事業",
+    "r7_name": "農福連携推進事業",
+    "r7_bureau_code": "nousui",
+    "method": "exact"
+  },
+  {
+    "item_code": "shimin_010",
+    "r6_name": "地域防犯力強化事業",
+    "r7_name": "地域防犯力強化事業",
+    "r7_bureau_code": "shimin",
+    "method": "exact"
+  },
+  {
+    "item_code": "nousui_005",
+    "r6_name": "アグリDXプロジェクト（スマート農業推進）",
+    "r7_name": "アグリDXプロジェクト（スマート農業推進）",
+    "r7_bureau_code": "nousui",
+    "method": "exact"
+  },
+  {
+    "item_code": "nousui_007",
+    "r6_name": "水産業ブランド推進事業（R5：水産業みらい投資推進事業）",
+    "r7_name": "水産業ブランド推進事業",
+    "r7_bureau_code": "nousui",
+    "method": "renamed"
+  },
+  {
+    "item_code": "fukushi_001",
+    "r6_name": "認知症施策推進事業",
+    "r7_name": "認知症施策推進事業",
+    "r7_bureau_code": "fukushi",
+    "method": "exact"
+  },
+  {
+    "item_code": "nousui_008",
+    "r6_name": "鮮魚市場の機能更新・向上事業",
+    "r7_name": "鮮魚市場の機能更新・向上事業",
+    "r7_bureau_code": "nousui",
+    "method": "exact"
+  },
+  {
+    "item_code": "fukushi_004",
+    "r6_name": "バリアフリーのまちづくり推進経費（投資）",
+    "r7_name": "バリアフリーのまちづくり推進経費（投資）",
+    "r7_bureau_code": "fukushi",
+    "method": "exact"
+  },
+  {
+    "item_code": "fukushi_006",
+    "r6_name": "地域での支え合い活動支援経費",
+    "r7_name": "地域での支え合い活動支援経費",
+    "r7_bureau_code": "fukushi",
+    "method": "exact"
+  },
+  {
+    "item_code": "fukushi_010",
+    "r6_name": "シニア活躍応援プロジェクト",
+    "r7_name": "シニア活躍応援プロジェクト",
+    "r7_bureau_code": "fukushi",
+    "method": "exact"
+  },
+  {
+    "item_code": "hoken_002",
+    "r6_name": "特定健診事業",
+    "r7_name": "特定健診事業",
+    "r7_bureau_code": "hoken",
+    "method": "exact"
+  },
+  {
+    "item_code": "juto_001",
+    "r6_name": "交通マネジメントの推進",
+    "r7_name": "交通マネジメントの推進",
+    "r7_bureau_code": "juto",
+    "method": "exact"
+  },
+  {
+    "item_code": "juto_002",
+    "r6_name": "公共交通バリアフリー化促進事業",
+    "r7_name": "公共交通バリアフリー化促進事業",
+    "r7_bureau_code": "juto",
+    "method": "exact"
+  },
+  {
+    "item_code": "kankyo_001",
+    "r6_name": "ふくおかの環境技術を活かした国際貢献・展開",
+    "r7_name": "ふくおかの環境技術の国際展開",
+    "r7_bureau_code": "kankyo",
+    "method": "renamed"
+  },
+  {
+    "item_code": "keizai_001",
+    "r6_name": "福岡城・鴻臚館における観光振興事業",
+    "r7_name": "福岡城・鴻臚館における観光振興事業",
+    "r7_bureau_code": "keizai",
+    "method": "exact"
+  },
+  {
+    "item_code": "keizai_007",
+    "r6_name": "MICE誘致推進事業、MICEワンストップ体制の運営、MICE誘致強化事業、MICE支援事業",
+    "r7_name": "MICE誘致強化事業、MICE支援事業",
+    "r7_bureau_code": "keizai",
+    "method": "renamed"
+  },
+  {
+    "item_code": "keizai_009",
+    "r6_name": "クルーズ船観光客の受入調整",
+    "r7_name": "クルーズ船観光客の受入調整",
+    "r7_bureau_code": "keizai",
+    "method": "exact"
+  },
+  {
+    "item_code": "kodomo_001",
+    "r6_name": "若者の相談支援体制の強化",
+    "r7_name": "若者の相談支援体制の強化",
+    "r7_bureau_code": "kodomo",
+    "method": "exact"
+  },
+  {
+    "item_code": "kodomo_003",
+    "r6_name": "子どもショートステイ",
+    "r7_name": "子どもショートステイ",
+    "r7_bureau_code": "kodomo",
+    "method": "exact"
+  },
+  {
+    "item_code": "kodomo_004",
+    "r6_name": "虐待防止等強化事業（投資）",
+    "r7_name": "虐待防止等強化事業（投資）",
+    "r7_bureau_code": "kodomo",
+    "method": "exact"
+  },
+  {
+    "item_code": "kouwan_001",
+    "r6_name": "クルーズ船誘致事業",
+    "r7_name": "クルーズ誘致事業",
+    "r7_bureau_code": "kouwan",
+    "method": "renamed"
+  },
+  {
+    "item_code": "kyouiku_001",
+    "r6_name": "放課後児童クラブ事業",
+    "r7_name": "放課後児童クラブ事業",
+    "r7_bureau_code": "kyouiku",
+    "method": "exact"
+  },
+  {
+    "item_code": "kyouiku_003",
+    "r6_name": "GIGAスクール構想推進事業",
+    "r7_name": "GIGAスクール構想推進事業",
+    "r7_bureau_code": "kyouiku",
+    "method": "exact"
+  },
+  {
+    "item_code": "nousui_001",
+    "r6_name": "農産物ブランド創出・販路拡大事業",
+    "r7_name": "農産物ブランド創出・販路拡大事業",
+    "r7_bureau_code": "nousui",
+    "method": "exact"
+  },
+  {
+    "item_code": "nousui_003",
+    "r6_name": "就農応援事業（アグリチャレンジ、新規就農者相談・支援対応）",
+    "r7_name": "就農応援事業（アグリチャレンジ、新規就農者相談・支援対応）",
+    "r7_bureau_code": "nousui",
+    "method": "exact"
+  },
+  {
+    "item_code": "nousui_004",
+    "r6_name": "就農応援事業（農の応援）",
+    "r7_name": "就農応援事業（農の応援）",
+    "r7_bureau_code": "nousui",
+    "method": "exact"
+  },
+  {
+    "item_code": "shimin_001",
+    "r6_name": "人権啓発フェスティバル",
+    "r7_name": "人権啓発フェスティバル",
+    "r7_bureau_code": "shimin",
+    "method": "exact"
+  },
+  {
+    "item_code": "shimin_002",
+    "r6_name": "共創自治協議会事業",
+    "r7_name": "共創自治協議会事業",
+    "r7_bureau_code": "shimin",
+    "method": "exact"
+  },
+  {
+    "item_code": "shimin_006",
+    "r6_name": "自主防災活動の促進",
+    "r7_name": "自主防災活動の促進",
+    "r7_bureau_code": "shimin",
+    "method": "exact"
+  },
+  {
+    "item_code": "shimin_008",
+    "r6_name": "自転車安全利用推進事業",
+    "r7_name": "自転車安全利用推進事業",
+    "r7_bureau_code": "shimin",
+    "method": "exact"
+  },
+  {
+    "item_code": "somu_001",
+    "r6_name": "ユニバーサル都市・福岡の推進",
+    "r7_name": "ユニバーサル都市・福岡の推進",
+    "r7_bureau_code": "somu",
+    "method": "exact"
+  },
+  {
+    "item_code": "somu_003",
+    "r6_name": "都心のまちづくりの推進",
+    "r7_name": "都心のまちづくりの推進",
+    "r7_bureau_code": "somu",
+    "method": "exact"
+  },
+  {
+    "item_code": "somu_007",
+    "r6_name": "在住外国人の生活環境整備事業",
+    "r7_name": "在住外国人の生活環境整備事業",
+    "r7_bureau_code": "somu",
+    "method": "exact"
+  }
+]

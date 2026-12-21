@@ -16,7 +16,7 @@ export function AboutScorePage() {
           この分析の見方について
         </h1>
         <p className="text-sm text-mirai-text-secondary mt-2">
-          福岡市が公開する「事務事業マネジメントシート」（令和6年度実施分）をもとに、
+          福岡市が公開する「事務事業マネジメントシート」（年度ごとの実施分）をもとに、
           KPI・予算・効率の3軸で事業の動向を自動分析しています。
         </p>
         <div className="mt-3 p-3 bg-mirai-surface-warm border border-mirai-border rounded-lg text-sm text-mirai-text-secondary">
@@ -31,7 +31,8 @@ export function AboutScorePage() {
         <h2 className="text-lg font-bold text-mirai-text">① KPI達成状況</h2>
         <p className="text-sm text-mirai-text-secondary">
           行政が設定した成果指標・活動指標の達成状況を分析します。
-          令和5年度から令和6年度にかけて実績がどう変化したかを示します。
+          前年度から当年度（例:
+          令和7年度版なら令和6年度→令和7年度）にかけて実績がどう変化したかを示します。
         </p>
         <div className="bg-mirai-surface border border-mirai-border rounded-lg p-4 text-sm space-y-2">
           <div className="flex items-center gap-3">
@@ -75,8 +76,8 @@ export function AboutScorePage() {
       <section className="space-y-4">
         <h2 className="text-lg font-bold text-mirai-text">② 予算の動き</h2>
         <p className="text-sm text-mirai-text-secondary">
-          令和5年度決算から令和6年度決算見込みにかけての歳出変化を示します。
-          令和7年度予算の方向性も参考として表示します。
+          前年度決算から当年度決算見込みにかけての歳出変化を示します。
+          翌年度予算の方向性も参考として表示します。
         </p>
         <div className="bg-mirai-surface border border-mirai-border rounded-lg p-4 text-sm space-y-2">
           <div className="flex items-center gap-3">
@@ -121,7 +122,7 @@ export function AboutScorePage() {
               コスト効率 = 成果指標の達成率平均（%） ÷ 歳出（千円）
             </p>
             <p className="text-mirai-text-secondary">
-              効率変化率 = (R6効率 ─ R5効率) ÷ R5効率
+              効率変化率 = (当年度の効率 ─ 前年度の効率) ÷ 前年度の効率
             </p>
           </div>
           <div className="space-y-1">

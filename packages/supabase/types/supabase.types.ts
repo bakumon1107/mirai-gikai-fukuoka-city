@@ -1111,6 +1111,7 @@ export type Database = {
           imported_by: string | null
           item_id: string
           next_year_budget: number | null
+          raw_data: Json | null
           specific_revenue: number | null
           updated_at: string | null
         }
@@ -1129,6 +1130,7 @@ export type Database = {
           imported_by?: string | null
           item_id: string
           next_year_budget?: number | null
+          raw_data?: Json | null
           specific_revenue?: number | null
           updated_at?: string | null
         }
@@ -1147,6 +1149,7 @@ export type Database = {
           imported_by?: string | null
           item_id?: string
           next_year_budget?: number | null
+          raw_data?: Json | null
           specific_revenue?: number | null
           updated_at?: string | null
         }

@@ -24,7 +24,8 @@ function toNum(val: unknown): number | null {
 export function KpiTrendChart({ kpi }: Props) {
   const actualYears = Object.keys(kpi.実績 ?? {})
     .filter((k): k is ReiwaYear => /^R\d+$/.test(k))
-    .sort();
+    // 文字列ソートだと R10 が R9 より前に来るので数値で並べる
+    .sort((a, b) => Number(a.slice(1)) - Number(b.slice(1)));
 
   // 実績データ（solid line 用）
   const actualData = actualYears

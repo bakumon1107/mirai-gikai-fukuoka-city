@@ -14,7 +14,8 @@ import type {
 type Props = {
   record: JimuJigyoRecord;
   basePath: string;
-  year?: string;
+  /** 表示する年度（"r7" 等）。前年度・当年度の事業費の比較に使う */
+  year: string;
 };
 
 function DirectionIcon({ direction }: { direction: ChangeDirection }) {
@@ -37,7 +38,7 @@ function BudgetDirectionIcon({ direction }: { direction: ChangeDirection }) {
   return <span className="text-mirai-text-muted">─ 不明</span>;
 }
 
-export function JimuJigyoDetailPage({ record, basePath, year = "r6" }: Props) {
+export function JimuJigyoDetailPage({ record, basePath, year }: Props) {
   const { analysis } = record;
   const allKpis = [
     ...(record.指標?.活動指標 ?? []).map((k) => ({

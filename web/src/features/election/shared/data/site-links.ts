@@ -44,7 +44,7 @@ export function buildSiteLinks(questionsSlug: string | null): SiteLink[] {
     {
       label: "事務事業評価",
       description: "事業のKPI・予算・効率の推移",
-      href: "/jimu-jigyo/r6",
+      href: "/jimu-jigyo/r7",
     }
   );
 
