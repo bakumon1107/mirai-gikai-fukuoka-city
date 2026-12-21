@@ -54,6 +54,10 @@ python3 -P packages/seed/jimu-jigyo/parse-sheet-pdf.py <pdf_dir> <out_dir>   # p
 
 `jimu-jigyo-r{N}-matching.json` に `{item_code, r6_name, r7_name, r7_bureau_code, method: "exact"|"renamed"}` を列挙する。名称変更（renamed）と、似ているが別事業として扱うもの（マッチさせない）は目視で判断し、迷うものはユーザーに確認する。
 
+### 事業費の重複（共有先）
+
+市のシートは、1つの予算事業を複数の個票に分けて同じ事業費を載せることがある（R7: 保育士就労継続支援事業の2枚＝備考に記載、就農応援事業の2枚＝備考なし・R6〜R8 が同額）。2枚目以降の `事業費_千円` に `"共有先": "<もう一方の事業名>"` を手で書く。一覧の総事業費は共有先のある事業を足さず、詳細ページには注記を出す。抽出後に「当年度・前年度の歳出が同額の組」を洗い出して確認すること。
+
 ### AI分析文（analysis.json）
 
 事業名 → `{kpi, budget, efficiency, kpiDirection?, effDirection?}`。数値は `analyzeJimuJigyo` の判定と事実（目標・実績・事業費）だけから書き、因果の推測はしない。

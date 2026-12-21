@@ -235,6 +235,13 @@ export function JimuJigyoDetailPage({ record, basePath, year }: Props) {
         {record.事業費_千円 && (
           <div className="space-y-2">
             <BudgetBarChart budgetData={record.事業費_千円} />
+            {record.事業費_千円.共有先 && (
+              <p className="text-xs text-mirai-text-secondary">
+                ※市の点検シートでは、この事業の事業費として「
+                {record.事業費_千円.共有先}
+                」と同じ予算が記載されています。一覧の事業費合計には一度だけ含めています。
+              </p>
+            )}
             <div className="text-sm text-mirai-text-secondary">
               <span>
                 歳出: {prevLabel}={r5Budget?.toLocaleString() ?? "─"}千円 →{" "}

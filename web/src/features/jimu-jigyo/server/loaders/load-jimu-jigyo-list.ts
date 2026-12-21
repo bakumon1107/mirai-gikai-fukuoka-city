@@ -6,7 +6,7 @@ import type {
   JimuJigyoRecord,
 } from "../../shared/types/jimu-jigyo";
 import { analyzeJimuJigyo } from "../../shared/utils/analysis";
-import { getCurrentBudget } from "../../shared/utils/budget-accessor";
+import { sumCurrentBudget } from "../../shared/utils/budget-accessor";
 
 // 年度メタデータ: 新年度追加時はここだけ変更する（新しい年度を先頭に）
 export const YEAR_METADATA = [
@@ -103,7 +103,7 @@ export async function getDirectionSummary(
   records: JimuJigyoRecord[],
   year: JimuJigyoYear
 ): Promise<DirectionSummary> {
-  let totalBudget = 0;
+  const totalBudget = sumCurrentBudget(records, year);
   let kpiUp = 0,
     kpiDown = 0,
     kpiFlat = 0,
@@ -114,7 +114,6 @@ export async function getDirectionSummary(
     efficiencyDown = 0;
 
   for (const r of records) {
-    totalBudget += getCurrentBudget(r, year)?.歳出 ?? 0;
     const kd = r.analysis.kpi.direction;
     if (kd === "up") kpiUp++;
     else if (kd === "down") kpiDown++;

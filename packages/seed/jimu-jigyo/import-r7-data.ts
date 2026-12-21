@@ -247,6 +247,11 @@ async function main() {
       (s) => typeof s !== "string" || s.trim() === ""
     );
   });
+  for (const { data } of r7Items) {
+    const shared = data.事業費_千円?.共有先;
+    if (shared && (!names.has(shared) || shared === data.事業名))
+      problems.push(`事業費の共有先が R7 の事業にない: ${data.事業名} → ${shared}`);
+  }
   for (const n of Object.keys(history)) {
     if (!names.has(n)) problems.push(`history の事業名が JSON にない: ${n}`);
     if (matchByName.has(n))

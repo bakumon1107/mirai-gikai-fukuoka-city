@@ -13,6 +13,11 @@ export interface BudgetMeisai {
 export interface BudgetData {
   明細: BudgetMeisai[];
   備考: string | null;
+  /**
+   * 市の点検シートが、別の事業と同じ予算を重ねて記載している場合の、その事業名。
+   * 詳細ページの金額はそのまま出し、一覧の合計額には含めない（二重計上を防ぐ）
+   */
+  共有先?: string | null;
 }
 
 export interface KpiItem {
