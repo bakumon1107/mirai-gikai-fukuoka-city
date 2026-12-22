@@ -9,6 +9,7 @@ import type {
 } from "../../../web/src/features/jimu-jigyo/shared/types/jimu-jigyo";
 import { analyzeJimuJigyo } from "../../../web/src/features/jimu-jigyo/shared/utils/analysis";
 import { mergeWithHistory } from "../../../web/src/features/jimu-jigyo/shared/utils/merge-history";
+import { isPrerenderableSlug } from "../../../web/src/features/jimu-jigyo/shared/utils/prerender-slug";
 import type { HistorySheet } from "./build-r7-history";
 
 /**
@@ -36,6 +37,23 @@ import type { HistorySheet } from "./build-r7-history";
 const FISCAL_YEAR = 2025;
 const PREV_FISCAL_YEAR = 2024;
 const YEAR_SLUG = "r7";
+
+// 事業名に内訳の経費名まで入っていて URL（slug）が長すぎる事業の短い slug。
+// slug はビルド時に事前生成するページのファイル名にもなり、Linux の上限
+// （255 バイト）を超えると Vercel のビルドが ENAMETOOLONG で落ちる。
+// 表示する事業名は元のまま。
+const SLUG_OVERRIDES: Record<string, string> = {
+  "アジア美術館の魅力向上（魅力向上経費、快適な通信環境の提供、ゲストキュレーターによる展覧会事業、交流事業、アートのまちづくり推進事業（アジア美術館）、常設展等経費、特別企画展、美術資料購入費、資料購入関連経費、アジア美術資料保存経費）":
+    "アジア美術館の魅力向上",
+  "福岡100プラザ管理（R7：老人福祉センター管理）・福岡100プラザ事業（重層）（R7:老人福祉センター事業（重層）） ・福岡100プラザ事業（投資）（重層）（R7:老人福祉センター事業（投資）（重層））・高齢者生成ＡＩ活用推進事業":
+    "福岡100プラザ管理・事業",
+  "美術館の魅力向上（ミュージアムウィーク等経費、快適な通信環境の提供、美術館常設展、教育普及、アートのまちづくり推進事業（美術館）、魅力ある展示空間等の演出、美術館特別企画展、美術品購入、美術品補修）":
+    "美術館の魅力向上",
+  "第二子以降の保育料無償化（教育・保育給付費、子育て支援施設等利用給付費（認可外）、幼稚園３歳未満児受け入れ促進事業、第２子以降のプレ通園支援事業）":
+    "第二子以降の保育料無償化",
+  "①サービス付き高齢者向け住宅供給促進事業、高齢者等入居支援事業（②住まいサポートふくおか、③高齢者世帯住替え助成事業）、④子育て世帯住替え助成事業":
+    "サービス付き高齢者向け住宅供給促進事業ほか",
+};
 const IMPORTED_BY = "import-r7-data";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -329,11 +347,16 @@ async function main() {
       const n = (maxNo.get(bureauCode) ?? 0) + 1;
       maxNo.set(bureauCode, n);
       itemCode = `${bureauCode}_${String(n).padStart(3, "0")}`;
-      slug = data.事業名;
-      if (usedSlugs.has(slug)) slug = `${data.事業名}-${YEAR_SLUG}`;
+      const base = SLUG_OVERRIDES[data.事業名] ?? data.事業名;
+      slug = base;
+      if (usedSlugs.has(slug)) slug = `${base}-${YEAR_SLUG}`;
       if (usedSlugs.has(slug)) problems.push(`slug が衝突: ${slug}`);
       usedSlugs.add(slug);
     }
+    if (slug && !isPrerenderableSlug(slug))
+      problems.push(
+        `slug が長すぎる（SLUG_OVERRIDES に短い slug を足す）: ${slug}`
+      );
     return { bureauCode, data, merged, prev, match: m, itemCode, slug };
   });
 

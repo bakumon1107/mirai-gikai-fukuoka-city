@@ -9,6 +9,7 @@ import {
   AVAILABLE_YEARS,
   isValidYear,
 } from "@/features/jimu-jigyo/server/loaders/load-jimu-jigyo-list";
+import { isPrerenderableSlug } from "@/features/jimu-jigyo/shared/utils/prerender-slug";
 
 // generateStaticParams が空でも動的レンダリングにフォールバックする
 export const dynamicParams = true;
@@ -22,6 +23,8 @@ export async function generateStaticParams() {
   for (const year of AVAILABLE_YEARS) {
     const ids = await getAllJimuJigyoIds(year);
     for (const id of ids) {
+      // 長すぎる slug はファイル名上限でビルドが落ちるため、動的レンダリングに任せる
+      if (!isPrerenderableSlug(id)) continue;
       result.push({ year, id });
     }
   }
