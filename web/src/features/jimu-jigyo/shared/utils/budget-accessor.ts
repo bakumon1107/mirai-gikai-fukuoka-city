@@ -40,6 +40,23 @@ export function getPrevBudget(
   return findEntry(data, `R${n - 1}` as ReiwaYear, ["決算", "決算見込"]);
 }
 
+/**
+ * 当年度の歳出の合計（千円）。別の事業と同じ予算を重ねて記載している事業
+ * （事業費_千円.共有先 があるもの）は、二重計上を避けるため足さない
+ */
+export function sumCurrentBudget(
+  records: JimuJigyoData[],
+  year: string
+): number {
+  return records.reduce(
+    (sum, r) =>
+      r.事業費_千円?.共有先
+        ? sum
+        : sum + (getCurrentBudget(r, year)?.歳出 ?? 0),
+    0
+  );
+}
+
 /** 次年度の予算データを返す */
 export function getNextBudget(
   data: JimuJigyoData,

@@ -6,8 +6,8 @@ import {
   loadJimuJigyoDetail,
 } from "@/features/jimu-jigyo/server/loaders/load-jimu-jigyo-detail";
 import {
+  AVAILABLE_YEARS,
   isValidYear,
-  type JimuJigyoYear,
 } from "@/features/jimu-jigyo/server/loaders/load-jimu-jigyo-list";
 
 // generateStaticParams が空でも動的レンダリングにフォールバックする
@@ -18,9 +18,8 @@ type Props = {
 };
 
 export async function generateStaticParams() {
-  const years: JimuJigyoYear[] = ["r6"];
   const result = [];
-  for (const year of years) {
+  for (const year of AVAILABLE_YEARS) {
     const ids = await getAllJimuJigyoIds(year);
     for (const id of ids) {
       result.push({ year, id });
@@ -50,6 +49,10 @@ export default async function Page({ params }: Props) {
   const record = await loadJimuJigyoDetail(year, decodedId);
   if (!record) notFound();
   return (
-    <JimuJigyoDetailPage record={record} basePath={`/jimu-jigyo/${year}`} />
+    <JimuJigyoDetailPage
+      record={record}
+      basePath={`/jimu-jigyo/${year}`}
+      year={year}
+    />
   );
 }

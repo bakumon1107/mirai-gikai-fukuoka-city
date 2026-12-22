@@ -17,6 +17,17 @@ export function JimuJigyoArchiveSection() {
       <ul className="flex flex-col divide-y divide-mirai-border">
         <li>
           <Link
+            href="/jimu-jigyo/r7"
+            className="flex items-center justify-between py-4 px-2 hover:bg-mirai-surface-grouped rounded-lg transition-colors group"
+          >
+            <span className="font-bold text-mirai-text text-base">
+              令和7年度（2025年度）事務事業評価
+            </span>
+            <ChevronRight className="h-5 w-5 text-mirai-text-muted group-hover:translate-x-0.5 transition-transform flex-shrink-0" />
+          </Link>
+        </li>
+        <li>
+          <Link
             href="/jimu-jigyo/r6"
             className="flex items-center justify-between py-4 px-2 hover:bg-mirai-surface-grouped rounded-lg transition-colors group"
           >
@@ -30,7 +41,7 @@ export function JimuJigyoArchiveSection() {
 
       <div className="flex justify-center">
         <Button variant="outline" size="lg" asChild className="rounded-full">
-          <Link href="/jimu-jigyo/r6">事務事業評価を一覧で表示</Link>
+          <Link href="/jimu-jigyo/r7">事務事業評価を一覧で表示</Link>
         </Button>
       </div>
     </div>

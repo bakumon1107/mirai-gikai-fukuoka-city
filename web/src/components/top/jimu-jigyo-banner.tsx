@@ -4,7 +4,7 @@ import Link from "next/link";
 export function JimuJigyoBanner() {
   return (
     <Link
-      href="/jimu-jigyo/r6"
+      href="/jimu-jigyo/r7"
       className="flex items-center justify-between gap-4 bg-card border border-border rounded-lg px-5 py-4 hover:border-primary transition-colors"
     >
       <div className="flex items-start gap-3">

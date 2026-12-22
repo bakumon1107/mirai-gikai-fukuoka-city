@@ -14,7 +14,8 @@ import type {
 type Props = {
   record: JimuJigyoRecord;
   basePath: string;
-  year?: string;
+  /** 表示する年度（"r7" 等）。前年度・当年度の事業費の比較に使う */
+  year: string;
 };
 
 function DirectionIcon({ direction }: { direction: ChangeDirection }) {
@@ -37,7 +38,7 @@ function BudgetDirectionIcon({ direction }: { direction: ChangeDirection }) {
   return <span className="text-mirai-text-muted">─ 不明</span>;
 }
 
-export function JimuJigyoDetailPage({ record, basePath, year = "r6" }: Props) {
+export function JimuJigyoDetailPage({ record, basePath, year }: Props) {
   const { analysis } = record;
   const allKpis = [
     ...(record.指標?.活動指標 ?? []).map((k) => ({
@@ -167,7 +168,10 @@ export function JimuJigyoDetailPage({ record, basePath, year = "r6" }: Props) {
                 {(() => {
                   const years = Object.keys(kpi.実績 ?? {})
                     .filter((k) => /^R\d+$/.test(k))
-                    .sort() as import("../../shared/types/jimu-jigyo").ReiwaYear[];
+                    // 文字列順だと R10 が R9 より前になるので数値で並べる
+                    .sort(
+                      (a, b) => Number(a.slice(1)) - Number(b.slice(1))
+                    ) as import("../../shared/types/jimu-jigyo").ReiwaYear[];
                   const lastYear = years.at(-1);
                   const nextYearKey = lastYear
                     ? (`R${Number(lastYear.slice(1)) + 1}` as import("../../shared/types/jimu-jigyo").ReiwaYear)
@@ -234,6 +238,13 @@ export function JimuJigyoDetailPage({ record, basePath, year = "r6" }: Props) {
         {record.事業費_千円 && (
           <div className="space-y-2">
             <BudgetBarChart budgetData={record.事業費_千円} />
+            {record.事業費_千円.共有先 && (
+              <p className="text-xs text-mirai-text-secondary">
+                ※市の点検シートでは、この事業の事業費として「
+                {record.事業費_千円.共有先}
+                」と同じ予算が記載されています。一覧の事業費合計には一度だけ含めています。
+              </p>
+            )}
             <div className="text-sm text-mirai-text-secondary">
               <span>
                 歳出: {prevLabel}={r5Budget?.toLocaleString() ?? "─"}千円 →{" "}
