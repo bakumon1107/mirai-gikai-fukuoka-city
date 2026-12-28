@@ -5,9 +5,9 @@ import type {
   CommitteeMeetingDetail,
   CommitteeMeetingSummary,
   CommitteeMeetingTopic,
-  CommitteeSpeech,
   CommitteeType,
 } from "../../shared/types";
+import { toPublicSpeeches } from "../../shared/utils/public-speeches";
 
 type TopicRow = {
   id: string;
@@ -81,6 +81,9 @@ const LIST_SELECT = `
   committee_meeting_topics (*)
 ` as const;
 
+/** 会議録の原文全文（raw_text）は画面に出さないため、取得もしない */
+const DETAIL_SELECT = `${LIST_SELECT}, speeches` as const;
+
 export async function findAllMeetings(): Promise<CommitteeMeetingSummary[]> {
   const supabase = createAdminClient();
   const { data, error } = await supabase
@@ -120,7 +123,7 @@ export async function findMeetingByDocumentId(
   const supabase = createAdminClient();
   const { data, error } = await supabase
     .from("committee_meetings")
-    .select(`*, committee_meeting_topics (*)`)
+    .select(DETAIL_SELECT)
     .eq("source_document_id", documentId)
     .eq("publish_status", "published")
     .maybeSingle();
@@ -134,9 +137,7 @@ export async function findMeetingByDocumentId(
   const row = data as unknown as MeetingRow;
   return {
     ...mapSummary(row),
-    speeches: Array.isArray(row.speeches)
-      ? (row.speeches as CommitteeSpeech[])
-      : [],
+    speeches: toPublicSpeeches(row.speeches),
   };
 }
 

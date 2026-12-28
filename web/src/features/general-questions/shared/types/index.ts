@@ -27,7 +27,6 @@ export type GeneralQuestion = {
   question_order: number;
   summary: string | null;
   topics: GeneralQuestionTopic[];
-  raw_text: string | null;
   source_url: string | null;
   publish_status: string;
   created_at: string;

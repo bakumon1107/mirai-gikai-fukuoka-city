@@ -12,14 +12,16 @@ export type SpeakerType =
   | "executive" // 執行部の答弁
   | "note"; // 開会時刻・傍聴・調査事項などの記録・進行
 
-/** 会議録の1発言セグメント */
+/**
+ * 会議録の1発言セグメント。
+ * DBには会議録の原文（text）もあるが、画面に出さないためここには含めない。
+ */
 export type CommitteeSpeech = {
   /** 文書内で一意の連番（会議全体の発言順） */
   seq: number;
   /** 元の発言ブロック番号（VoiceNoN） */
   voiceNo: number;
   speakerType: SpeakerType;
-  text: string;
   /** 中学生でも伝わる表現に直した本文（AI生成・確認後に格納） */
   simpleText?: string;
 };

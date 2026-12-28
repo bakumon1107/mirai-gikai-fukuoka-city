@@ -9,6 +9,7 @@
  *  - startSeq <= endSeq
  *  - topicOrder 昇順で範囲が重複せず、すき間なく連続（前議題の endSeq + 1 == 次議題の startSeq）
  *  - すべての非noteセグメントがいずれか1議題の範囲に属する（被覆漏れ・範囲外なし）
+ *    ※原文JSONが手元にある文書のみ（取り込み後に消した文書は省略）
  *  - title / summary が空でない
  *  - 簡体字・繁体字の混入なし
  *
@@ -43,10 +44,12 @@ type Topic = {
 type Patch = { documentId: number; topics?: Topic[] };
 type Segment = { seq: number; speakerType: string };
 
-function loadSourceSegments(documentId: number): Segment[] {
+/** 原文JSONを読む。取り込み後に消した文書は null */
+function loadSourceSegments(documentId: number): Segment[] | null {
   const files = readdirSync(DATA_DIR).filter(
     (f) => f.endsWith(`_${documentId}.json`)
   );
+  if (files.length === 0) return null;
   if (files.length !== 1) {
     throw new Error(
       `ソース文書が一意に定まりません (DocumentID=${documentId}): ${files.length}件`
@@ -95,6 +98,10 @@ function validate(patch: Patch): string[] {
 
   // 非noteセグメントの被覆
   const segs = loadSourceSegments(patch.documentId);
+  if (!segs) {
+    console.log(`原文なし ${patch.documentId}: 発言の被覆チェックは省略`);
+    return errors;
+  }
   const nonNote = segs.filter((s) => s.speakerType !== "note").map((s) => s.seq);
   const first = topics[0].startSeq;
   const last = topics[topics.length - 1].endSeq;

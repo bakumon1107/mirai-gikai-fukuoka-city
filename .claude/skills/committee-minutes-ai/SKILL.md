@@ -27,7 +27,8 @@ docs/data/committee-minutes/<年>/ai/<DocumentID>.json                 ← パ�
 committee_meetings.summary / speeches[].simpleText / committee_meeting_topics
 ```
 
-- 生成済み・未生成の確認: `ls docs/data/committee-minutes/2026/ai/` と元データの差分を見る
+- **原文JSONはリポジトリに残さない**（gitignore済み。本番DBへの取り込みと検証が済んだら手元からも消す）。取得済みの会議は `docs/data/committee-minutes/<年>/scraped.txt`（`<開催日>|<スラッグ>`）で管理し、こちらはコミットする。原文が再度必要なときは `committee_meetings.speeches[].text` を見る
+- 生成済み・未生成の確認: `ls docs/data/committee-minutes/2026/ai/` と、手元の原文JSON（無ければDBの `speeches[].simpleText`）の差分を見る
 - 会議の規模は元JSONの `segmentCount` で分かる。**200セグメント超の分科会は1会議ずつ**処理する
 
 ## ① パッチファイルの生成
@@ -45,7 +46,7 @@ committee_meetings.summary / speeches[].simpleText / committee_meeting_topics
 }
 ```
 
-- `speechSimpleTexts` は `speakerType` が `member`／`executive` の**全セグメント**に付ける（`note` は対象外）。`seq` で対応させる。**`topics` だけ生成して simpleText は省略してもよい**（省略時は要約・トピックのみ反映され speeches は変更されない）
+- `speechSimpleTexts` は `speakerType` が `member`／`executive` の**全セグメント**に付ける（`note` は対象外）。`seq` で対応させる。**`topics` だけ生成して simpleText は省略してもよい**（省略時は要約・トピックのみ反映され speeches は変更されない。その会議は「発言のやり取り」ページが出ない）
 - 予算分科会は「◯◯局の予算」を局ごとに質疑するため、`meetingSummary` は「どの局の何が議論され、どんな質問・答弁があったか」を優先
 
 ### トピック分割（`topics`）のルール
@@ -97,7 +98,7 @@ cd /path/to/worktree && pnpm exec dotenv -e .env -- pnpm --filter web dev  # por
 
 - `/committees` … 「最近の委員会」カードに主要トピック（上位5件）が箇条書き表示されるか
 - `/committees/<slug>/<DocumentID>` … 全体要約＋全トピック（質疑・意見n件／答弁n件のバッジ）が出るか
-- `/committees/<slug>/<DocumentID>/transcript` … 冒頭に「議題の目次」、`#topic-N` アンカー。デフォルト（わかりやすい表現）で「準備中」注記が消え simpleText が出るか、「詳しく（原文）」との切替も確認
+- `/committees/<slug>/<DocumentID>/transcript` … 冒頭に「議題の目次」、`#topic-N` アンカー。simpleText と公式会議録への案内が出るか。原文は画面に出さない（2026-12-28 廃止）。simpleText が1件も無い会議はこのページを出さず、会議のまとめへリダイレクトする
 - トピック0件（手続きのみ）の会議で表示が崩れず「手続きが中心」注記が出るか
 
 ## ⑤ 本番反映（承認後・マージ前でも可）

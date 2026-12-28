@@ -6,7 +6,7 @@ function speech(
   seq: number,
   speakerType: CommitteeSpeech["speakerType"]
 ): CommitteeSpeech {
-  return { seq, voiceNo: seq, speakerType, text: `t${seq}` };
+  return { seq, voiceNo: seq, speakerType };
 }
 
 describe("countSpeechTypes", () => {

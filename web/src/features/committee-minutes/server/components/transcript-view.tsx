@@ -1,18 +1,23 @@
 import "server-only";
-import { ArrowLeft, ExternalLink } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 import Link from "next/link";
+import { OfficialMinutesReference } from "@/components/official-minutes-reference";
 import { ChatTranscript } from "../../client/components/chat-transcript";
-import { MINUTES_SEARCH_BY_MEETING_URL } from "../../shared/constants";
 import type { CommitteeMeetingDetail } from "../../shared/types";
 import { buildTranscriptSections } from "../../shared/utils/build-transcript-sections";
 import { formatJapaneseDate } from "../../shared/utils/format-japanese-date";
+import { getOfficialMeetingCategory } from "../../shared/utils/official-meeting-category";
+import { filterReadableSpeeches } from "../../shared/utils/public-speeches";
 
 type Props = {
   meeting: CommitteeMeetingDetail;
 };
 
 export function TranscriptView({ meeting }: Props) {
-  const sections = buildTranscriptSections(meeting.speeches, meeting.topics);
+  const sections = buildTranscriptSections(
+    filterReadableSpeeches(meeting.speeches),
+    meeting.topics
+  ).filter((section) => section.speeches.length > 0);
 
   return (
     <div className="space-y-8">
@@ -31,25 +36,20 @@ export function TranscriptView({ meeting }: Props) {
           {meeting.committeeName}・{formatJapaneseDate(meeting.meetingDate)}{" "}
           開催
         </p>
+        <p className="mt-2 text-xs text-mirai-text-muted">
+          会議録の内容を、わかりやすい表現に直して掲載しています。
+        </p>
       </div>
 
       <ChatTranscript sections={sections} />
 
-      <p className="text-xs text-mirai-text-muted">
-        出典:{" "}
-        <a
-          href={MINUTES_SEARCH_BY_MEETING_URL}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex items-center gap-1 text-primary-accent hover:underline"
-        >
-          福岡市議会 会議録検索システム
-          <ExternalLink className="size-3" />
-        </a>
-        <br />
-        「会議名でさがす」で{meeting.committeeName}を選ぶと、
-        {formatJapaneseDate(meeting.meetingDate)}の記録を確認できます。
-      </p>
+      <OfficialMinutesReference
+        meetingCategory={getOfficialMeetingCategory(
+          meeting.committeeName,
+          meeting.committeeType
+        )}
+        target={`${formatJapaneseDate(meeting.meetingDate)}の記録`}
+      />
     </div>
   );
 }

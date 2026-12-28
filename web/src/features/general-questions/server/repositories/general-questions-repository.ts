@@ -5,6 +5,23 @@ import type {
   SessionQuestionOverview,
 } from "../../shared/types";
 
+/** 会議録の原文（raw_text）は画面に出さないため、取得もしない */
+const GENERAL_QUESTION_SELECT = `
+  id,
+  council_session_id,
+  questioner_name,
+  questioner_party,
+  questioner_number,
+  session_day,
+  question_order,
+  summary,
+  topics,
+  source_url,
+  publish_status,
+  created_at,
+  updated_at
+` as const;
+
 /** theme_lines(JSON) を Record<string, string[]> に正規化する */
 function parseThemeLines(raw: unknown): Record<string, string[]> {
   if (!raw || typeof raw !== "object" || Array.isArray(raw)) return {};
@@ -24,7 +41,7 @@ export async function findPublishedGeneralQuestionsBySession(
   const supabase = createAdminClient();
   const { data, error } = await supabase
     .from("general_questions")
-    .select("*")
+    .select(GENERAL_QUESTION_SELECT)
     .eq("council_session_id", sessionId)
     .eq("publish_status", "published")
     .order("session_day", { ascending: true })
@@ -112,7 +129,7 @@ export async function findPublishedGeneralQuestionById(
   const supabase = createAdminClient();
   const { data, error } = await supabase
     .from("general_questions")
-    .select("*")
+    .select(GENERAL_QUESTION_SELECT)
     .eq("id", id)
     .eq("publish_status", "published")
     .single();

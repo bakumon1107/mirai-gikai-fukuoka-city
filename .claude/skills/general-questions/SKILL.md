@@ -16,13 +16,10 @@ description: 一般質問機能の設計・データ管理・UI決定事項の�
 - 「質疑の詳細→」で個人ページへ遷移
 
 ### 個人詳細ページ `/questions/[id]`
-**要約／原文の切り替えトグル**を採用（2026-05-08 確定）。
+**要約のみを表示し、全文は市議会の公式会議録を参照してもらう**（2026-12-28 確定。原文切り替えトグルは廃止）。
 
-- `raw_text` と `topics` 両方ある場合 → `QuestionViewToggle`（Client Component）でトグル切り替え
-  - デフォルト「要約」: `QuestionChatView`（トピックAIサマリーのチャット形式）
-  - 「詳しく（原文）」: `RawTranscriptContent`（原文逐語録、トピックタイトルが区切りとして挿入される）
-- どちらか一方のみの場合は従来通り単体表示
-- トピックタイトルの挿入位置はターン数をトピック数で等分した比例配置（近似）
+- `QuestionChatView`（トピックAIサマリーのチャット形式）＋ `OfficialMinutesReference`（会議録検索システムへの案内）
+- `raw_text` はDBに残すが、画面には出さず web の取得対象にも含めない
 
 ## カテゴリ分類（9カテゴリ）
 
@@ -61,12 +58,10 @@ web/src/features/general-questions/
 │   │   └── get-latest-session-with-questions.ts  # トップページバナー用
 │   └── components/
 │       ├── session-topics-view.tsx             # テーマ別一覧（採用デザイン）
-│       ├── raw-transcript-view.tsx             # 原文表示（raw_textのみの場合）
 │       └── general-question-list.tsx           # 旧リスト（未使用）
 └── client/
     └── components/
         ├── question-chat-view.tsx              # チャット形式（採用デザイン）
-        ├── question-view-toggle.tsx            # 要約/原文切り替えトグル（採用デザイン）
         └── general-question-topics.tsx         # 旧アコーディオン（未使用）
 ```
 

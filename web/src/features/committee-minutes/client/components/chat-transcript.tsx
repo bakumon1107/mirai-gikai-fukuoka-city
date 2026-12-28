@@ -1,8 +1,3 @@
-"use client";
-
-import { BookOpenText, MessageCircle } from "lucide-react";
-import { useState } from "react";
-import { Button } from "@/components/ui/button";
 import type { CommitteeSpeech } from "../../shared/types";
 import type { TranscriptSection } from "../../shared/utils/build-transcript-sections";
 import { splitBubbleParagraphs } from "../../shared/utils/split-bubble-paragraphs";
@@ -16,30 +11,14 @@ function isRightSide(speech: CommitteeSpeech): boolean {
   return speech.speakerType === "executive";
 }
 
-function SpeechBubble({
-  speech,
-  detailMode,
-}: {
-  speech: CommitteeSpeech;
-  detailMode: boolean;
-}) {
-  const useSimple = !detailMode && Boolean(speech.simpleText);
-  const body = useSimple ? (speech.simpleText as string) : speech.text;
-
-  // 開会時刻・傍聴・調査事項などの記録は中央のシステムメッセージとして表示する
-  if (speech.speakerType === "note") {
-    return (
-      <p className="whitespace-pre-wrap text-center text-xs text-mirai-text-muted leading-relaxed">
-        {body}
-      </p>
-    );
-  }
+function SpeechBubble({ speech }: { speech: CommitteeSpeech }) {
+  if (!speech.simpleText) return null;
 
   const right = isRightSide(speech);
   const badgeLabel = right ? "答弁" : "質疑・意見";
   const speakerLabel = right ? "執行部" : "委員";
-  // わかりやすい表現は空行ごとに吹き出しを分ける（原文は1つの吹き出しのまま）
-  const paragraphs = useSimple ? splitBubbleParagraphs(body) : [body];
+  // 空行ごとに吹き出しを分ける
+  const paragraphs = splitBubbleParagraphs(speech.simpleText);
 
   return (
     <div className={`flex ${right ? "justify-end" : "justify-start"}`}>
@@ -84,42 +63,12 @@ function SpeechBubble({
 }
 
 export function ChatTranscript({ sections }: Props) {
-  const [detailMode, setDetailMode] = useState(false);
-  const hasSimpleText = sections.some((section) =>
-    section.speeches.some((s) => s.simpleText)
-  );
   const tocItems = sections
     .map((section) => section.topic)
     .filter((topic): topic is NonNullable<typeof topic> => topic !== null);
 
   return (
     <div className="flex flex-col gap-8">
-      <div className="flex flex-wrap items-center gap-2">
-        <Button
-          aria-pressed={!detailMode}
-          variant={detailMode ? "outline" : "default"}
-          size="sm"
-          onClick={() => setDetailMode(false)}
-        >
-          <MessageCircle className="w-4 h-4" />
-          わかりやすい表現
-        </Button>
-        <Button
-          aria-pressed={detailMode}
-          variant={detailMode ? "default" : "outline"}
-          size="sm"
-          onClick={() => setDetailMode(true)}
-        >
-          <BookOpenText className="w-4 h-4" />
-          詳しく（原文）
-        </Button>
-        {!detailMode && !hasSimpleText && (
-          <p className="w-full text-xs text-mirai-text-muted">
-            わかりやすい表現は現在準備中のため、原文を表示しています。
-          </p>
-        )}
-      </div>
-
       {tocItems.length > 0 && (
         <nav
           aria-label="議題の目次"
@@ -155,11 +104,7 @@ export function ChatTranscript({ sections }: Props) {
               </h2>
             )}
             {section.speeches.map((speech) => (
-              <SpeechBubble
-                key={speech.seq}
-                speech={speech}
-                detailMode={detailMode}
-              />
+              <SpeechBubble key={speech.seq} speech={speech} />
             ))}
           </section>
         ))}

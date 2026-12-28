@@ -23,7 +23,6 @@ describe("ChatTranscript", () => {
         seq: 1,
         voiceNo: 1,
         speakerType: "member",
-        text: "原文です。",
         simpleText: "前半の段落です。\n\n後半の段落です。",
       },
     ]);
@@ -40,10 +39,15 @@ describe("ChatTranscript", () => {
         seq: 1,
         voiceNo: 1,
         speakerType: "executive",
-        text: "答弁の原文。",
         simpleText: "答弁は1段落です。",
       },
     ]);
     expect(countBubbles(html)).toBe(1);
+  });
+
+  it("わかりやすい表現が無い発言は吹き出しを出さない", () => {
+    const html = render([{ seq: 1, voiceNo: 1, speakerType: "member" }]);
+    expect(countBubbles(html)).toBe(0);
+    expect(html).not.toContain("質疑・意見");
   });
 });

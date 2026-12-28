@@ -1,14 +1,13 @@
-import { ChevronLeft, ExternalLink } from "lucide-react";
+import { ChevronLeft } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Container } from "@/components/layouts/container";
+import { OfficialMinutesReference } from "@/components/official-minutes-reference";
 import { siteConfig } from "@/config/site.config";
-import { RawTranscriptView } from "@/features/general-questions/server/components/raw-transcript-view";
-import { QuestionChatView } from "@/features/general-questions/client/components/question-chat-view";
-import { QuestionViewToggle } from "@/features/general-questions/client/components/question-view-toggle";
-import { getGeneralQuestionById } from "@/features/general-questions/server/loaders/get-general-question-by-id";
 import { getCouncilSessionById } from "@/features/council-sessions/server/loaders/get-council-session-by-id";
+import { QuestionChatView } from "@/features/general-questions/client/components/question-chat-view";
+import { getGeneralQuestionById } from "@/features/general-questions/server/loaders/get-general-question-by-id";
 
 type Props = {
   params: Promise<{ id: string }>;
@@ -84,30 +83,14 @@ export default async function GeneralQuestionDetailPage({ params }: Props) {
         </p>
       )}
 
-      {question.raw_text && question.topics.length > 0 ? (
-        <QuestionViewToggle
-          topics={question.topics}
-          rawText={question.raw_text}
-        />
-      ) : question.raw_text ? (
-        <RawTranscriptView rawText={question.raw_text} />
-      ) : (
-        <QuestionChatView topics={question.topics} />
-      )}
+      <QuestionChatView topics={question.topics} />
 
-      {question.source_url && (
-        <div className="mt-8 pt-6 border-t border-border">
-          <Link
-            href={question.source_url}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 text-sm text-primary hover:underline"
-          >
-            <ExternalLink className="w-4 h-4" />
-            公式会議録を見る
-          </Link>
-        </div>
-      )}
+      <div className="mt-8">
+        <OfficialMinutesReference
+          meetingCategory="本会議＜定例会＞"
+          target={`${session ? `${session.name}・` : ""}${dayLabel}の記録`}
+        />
+      </div>
     </Container>
   );
 }

@@ -9,6 +9,8 @@ docs/fukuoka/sample/
 
 # 会議録の全文テキスト（取り込み時の作業ファイル。本文はDBに入るのでコミットしない）
 docs/fukuoka/meeting-minutes/
+# 委員会議事録の原文JSON（ai/ のAI生成パッチと取得済み一覧 scraped.txt はコミットする）
+docs/data/committee-minutes/*/*.json
 
 # env files
 .env
