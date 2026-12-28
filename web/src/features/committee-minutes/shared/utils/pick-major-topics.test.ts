@@ -15,6 +15,7 @@ function topic(
     discussionSummary: null,
     startVoiceNo,
     endVoiceNo,
+    exchanges: [],
   };
 }
 

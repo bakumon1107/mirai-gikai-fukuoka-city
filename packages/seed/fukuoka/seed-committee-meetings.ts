@@ -110,7 +110,7 @@ async function main(): Promise<void> {
         title: meeting.title,
         source_document_id: meeting.documentId,
         source_url: meeting.sourceUrl,
-        // 原文はDBに保存しない。わかりやすい表現は後から seq で対応づける
+        // 原文はDBに保存しない。並び順と種別だけを件数の集計用に残す
         speeches: meeting.speeches.map(({ seq, voiceNo, speakerType }) => ({
           seq,
           voiceNo,

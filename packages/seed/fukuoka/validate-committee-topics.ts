@@ -11,6 +11,7 @@
  *  - すべての非noteセグメントがいずれか1議題の範囲に属する（被覆漏れ・範囲外なし）
  *    ※原文JSONが手元にある文書のみ（取り込み後に消した文書は省略）
  *  - title / summary が空でない
+ *  - exchanges（論点ごとの質問・答弁の要点）が1件以上あり、中身が空でない
  *  - 簡体字・繁体字の混入なし
  *
  * 使い方:
@@ -40,6 +41,7 @@ type Topic = {
   summary: string;
   startSeq: number;
   endSeq: number;
+  exchanges?: { question: string | null; answer: string | null }[];
 };
 type Patch = { documentId: number; topics?: Topic[] };
 type Segment = { seq: number; speakerType: string };
@@ -80,6 +82,14 @@ function validate(patch: Patch): string[] {
       );
     if (CN_CHARS.test(t.title) || CN_CHARS.test(t.summary))
       errors.push(`簡体字混入の可能性: order=${t.topicOrder}`);
+    if (!t.exchanges || t.exchanges.length === 0)
+      errors.push(`exchangesが空: order=${t.topicOrder}`);
+    for (const e of t.exchanges ?? []) {
+      if (!e.question?.trim() && !e.answer?.trim())
+        errors.push(`質問も答弁も空のexchange: order=${t.topicOrder}`);
+      if (CN_CHARS.test(`${e.question ?? ""}${e.answer ?? ""}`))
+        errors.push(`exchangesに簡体字混入の可能性: order=${t.topicOrder}`);
+    }
   });
 
   // 範囲の重複・連続

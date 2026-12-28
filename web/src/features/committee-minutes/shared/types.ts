@@ -13,8 +13,8 @@ export type SpeakerType =
   | "note"; // 開会時刻・傍聴・調査事項などの記録・進行
 
 /**
- * 会議録の1発言セグメント。
- * 会議録の原文は保存も表示もしない（全文は公式会議録を参照してもらう）。
+ * 会議録の1発言セグメント（並び順と種別だけ。件数の集計に使う）。
+ * 発言の本文は保存も表示もしない（全文は公式会議録を参照してもらう）。
  */
 export type CommitteeSpeech = {
   /** 文書内で一意の連番（会議全体の発言順） */
@@ -22,8 +22,14 @@ export type CommitteeSpeech = {
   /** 元の発言ブロック番号（VoiceNoN） */
   voiceNo: number;
   speakerType: SpeakerType;
-  /** 中学生でも伝わる表現に直した本文（AI生成・確認後に格納） */
-  simpleText?: string;
+};
+
+/** 議題の中の1論点。質問と答弁それぞれの要点（AI生成・確認後に格納） */
+export type TopicExchange = {
+  /** 委員の質問の要点。市の説明だけの論点はnull */
+  question: string | null;
+  /** 答弁の要点。意見・要望だけで答弁が無い論点はnull */
+  answer: string | null;
 };
 
 /** 会議内の1議題（市の議事録では通常空。将来の手動議題用） */
@@ -35,6 +41,8 @@ export type CommitteeMeetingTopic = {
   discussionSummary: string | null;
   startVoiceNo: number | null;
   endVoiceNo: number | null;
+  /** 論点ごとの質問と答弁の要点。未作成なら空 */
+  exchanges: TopicExchange[];
 };
 
 /** 委員会の開催1回分（一覧用・発言なし） */

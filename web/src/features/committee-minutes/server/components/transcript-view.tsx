@@ -2,9 +2,8 @@ import "server-only";
 import { ArrowLeft } from "lucide-react";
 import Link from "next/link";
 import { OfficialMinutesReference } from "@/components/official-minutes-reference";
-import { ChatTranscript } from "../../client/components/chat-transcript";
+import { TopicExchanges } from "../../client/components/topic-exchanges";
 import type { CommitteeMeetingDetail } from "../../shared/types";
-import { buildTranscriptSections } from "../../shared/utils/build-transcript-sections";
 import { formatJapaneseDate } from "../../shared/utils/format-japanese-date";
 import { getOfficialMeetingCategory } from "../../shared/utils/official-meeting-category";
 
@@ -13,12 +12,6 @@ type Props = {
 };
 
 export function TranscriptView({ meeting }: Props) {
-  // わかりやすい表現が無い発言も渡し、抜けていることが読者に分かるようにする
-  const sections = buildTranscriptSections(
-    meeting.speeches.filter((s) => s.speakerType !== "note"),
-    meeting.topics
-  ).filter((section) => section.speeches.length > 0);
-
   return (
     <div className="space-y-8">
       <div>
@@ -30,18 +23,20 @@ export function TranscriptView({ meeting }: Props) {
           会議のまとめへ戻る
         </Link>
         <h1 className="mt-3 text-xl sm:text-2xl font-bold text-mirai-text">
-          発言のやり取り
+          質疑と答弁の要点
         </h1>
         <p className="mt-1 text-sm text-mirai-text-secondary">
           {meeting.committeeName}・{formatJapaneseDate(meeting.meetingDate)}{" "}
           開催
         </p>
         <p className="mt-2 text-xs text-mirai-text-muted">
-          会議録の内容を、わかりやすい表現に直して掲載しています。
+          会議録をもとに、AIが論点ごとに要約したものです。
         </p>
       </div>
 
-      <ChatTranscript sections={sections} />
+      <TopicExchanges
+        topics={meeting.topics.filter((t) => t.exchanges.length > 0)}
+      />
 
       <OfficialMinutesReference
         meetingCategory={getOfficialMeetingCategory(

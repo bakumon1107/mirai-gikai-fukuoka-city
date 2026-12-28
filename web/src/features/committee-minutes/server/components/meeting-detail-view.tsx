@@ -8,7 +8,6 @@ import { getCommitteeTypeLabel } from "../../shared/utils/committee-type";
 import { countSpeechTypes } from "../../shared/utils/count-speech-types";
 import { formatJapaneseDate } from "../../shared/utils/format-japanese-date";
 import { getOfficialMeetingCategory } from "../../shared/utils/official-meeting-category";
-import { filterReadableSpeeches } from "../../shared/utils/public-speeches";
 
 type Props = {
   meeting: CommitteeMeetingDetail;
@@ -16,7 +15,7 @@ type Props = {
 
 export function MeetingDetailView({ meeting }: Props) {
   const transcriptPath = `/committees/${meeting.committeeSlug}/${meeting.sourceDocumentId}/transcript`;
-  const readableCount = filterReadableSpeeches(meeting.speeches).length;
+  const hasExchangeSummary = meeting.topics.some((t) => t.exchanges.length > 0);
   const hasExchange = meeting.speeches.some((s) => s.speakerType !== "note");
 
   // 議題の範囲（seq）で発言を分割し、議題を持つセクションだけを議題リストに使う
@@ -98,13 +97,13 @@ export function MeetingDetailView({ meeting }: Props) {
                       答弁 {counts.executive}件
                     </span>
                   </div>
-                  {filterReadableSpeeches(section.speeches).length > 0 && (
+                  {topic.exchanges.length > 0 && (
                     <div className="mt-3 pl-9">
                       <Link
                         href={`${transcriptPath}#topic-${topic.topicOrder}`}
                         className="inline-flex items-center gap-1 text-sm font-medium text-primary-accent hover:underline"
                       >
-                        このやり取りを読む
+                        質疑と答弁の要点を読む
                         <ArrowRight className="w-3.5 h-3.5" />
                       </Link>
                     </div>
@@ -116,17 +115,17 @@ export function MeetingDetailView({ meeting }: Props) {
         </section>
       )}
 
-      {readableCount > 0 && (
+      {hasExchangeSummary && (
         <div className="rounded-2xl border border-mirai-border bg-white p-5">
           <Link
             href={transcriptPath}
             className="inline-flex items-center gap-2 font-bold text-primary-accent hover:underline"
           >
             <FileText className="w-4 h-4" />
-            発言のやり取りを読む（質疑・答弁{readableCount}件）
+            質疑と答弁の要点をまとめて読む
           </Link>
           <p className="mt-2 text-xs text-mirai-text-muted">
-            会議のやり取りを、わかりやすい表現に直してチャット形式で読めます。
+            委員の質問と市の答弁を、論点ごとの要約にしてチャット形式で読めます。
           </p>
         </div>
       )}
