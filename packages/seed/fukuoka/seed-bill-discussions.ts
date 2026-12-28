@@ -228,11 +228,9 @@ async function main() {
         questioner_number: group.questionerNumber,
         questioner_party: party,
         question_summary: questionSummary,
-        question_raw: questionText,
         answerer_role: primaryAnswerer?.speakerRole ?? null,
         answerer_name: primaryAnswerer?.speakerName ?? null,
         answer_summary: answerSummary,
-        answer_raw: answerText,
         exchange_count: exchanges,
       };
 

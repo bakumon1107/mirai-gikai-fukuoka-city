@@ -4,7 +4,7 @@
  * スクレイパーが保存した委員会議事録JSON（docs/data/committee-minutes/<年>/）を
  * committee_meetings に投入する。
  *
- * - 会議録の原文・発言セグメントのみを投入する（AI生成なし）
+ * - 発言の並び（連番・発言者の種別）のみを投入する。原文は保存しない（AI生成なし）
  * - AI要約（summary）は確認後に apply-committee-ai-content.ts で更新する
  * - （開催日 × 委員会）で既存行を確認し、登録済みの会議はスキップする
  *   ※DocumentIDは市が随時振り直すため、突合のキーには使わない
@@ -55,7 +55,7 @@ type MeetingJson = {
 
 /**
  * 取り込み済みの会議を scraped.txt に記録する（スクレイパーが再取得を避けるために読む）。
- * ローカルDBへの投入だけで記録すると、原文JSONを消した後に本番へ入れられなくなるため、
+ * ローカルDBへの投入だけで記録すると、作業用JSONを消した後に本番へ入れられなくなるため、
  * 本番DBに入った会議だけを記録する。
  */
 function recordSeeded(meeting: MeetingJson): void {
@@ -110,9 +110,14 @@ async function main(): Promise<void> {
         title: meeting.title,
         source_document_id: meeting.documentId,
         source_url: meeting.sourceUrl,
-        speeches: meeting.speeches,
-        raw_text: meeting.rawText,
-        // 公式会議録の原文を取り込んだ確認済みデータのため公開扱いで投入する。
+        // 原文はDBに保存しない。わかりやすい表現は後から seq で対応づける
+        speeches: meeting.speeches.map(({ seq, voiceNo, speakerType }) => ({
+          seq,
+          voiceNo,
+          speakerType,
+        })),
+        raw_text: "", // NOT NULL 制約のため空文字
+        // 公式会議録から取り込んだ確認済みデータのため公開扱いで投入する。
         // 未確認の下書きは公開読み取り（publish_status=publishedのみ）で表示されない。
         publish_status: "published",
       });

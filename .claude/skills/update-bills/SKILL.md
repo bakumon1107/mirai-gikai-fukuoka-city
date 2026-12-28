@@ -100,7 +100,7 @@ slug は `r8-3` 形式（令和8年第3回 → r8-3）。`name` は「令和8年
 
 議案カードの「議会での審議」欄（`bill_discussions` と `bills.discussion_overview_points`）は、定例会第１日の議案質疑から作る。
 
-1. 会議録の全文をテキスト化して手元に置く（下記「会議録のテキスト化」）。置き場所は `docs/fukuoka/meeting-minutes/<会期名>/<YYYY-MM-DD>_1日目.txt` を推奨（gitignore済み）。**全文はコミットしない**（本文は `question_raw` / `answer_raw` としてDBに入る）
+1. 会議録の全文をテキスト化して手元に置く（下記「会議録のテキスト化」）。置き場所は `docs/fukuoka/meeting-minutes/<会期名>/<YYYY-MM-DD>_1日目.txt` を推奨（gitignore済み）。**全文はコミットせず、DBにも保存しない**（スクリプトは発言者の照合にだけ使う）。反映が済んだら消す
 2. `packages/seed/fukuoka/bill-discussions-<会期slug>.json` に、議案ごとの要約・答弁者・質疑本文の行範囲と、出典URL（`sourceUrl`）を書く
 3. `--dry-run` で件数と切り出し結果を確認し、生成内容をユーザーに提示する:
    ```bash

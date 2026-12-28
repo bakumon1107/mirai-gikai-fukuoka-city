@@ -27,7 +27,7 @@ docs/data/committee-minutes/<年>/ai/<DocumentID>.json                 ← パ�
 committee_meetings.summary / speeches[].simpleText / committee_meeting_topics
 ```
 
-- **原文JSONはリポジトリに残さない**（gitignore済み。本番DBへの取り込みと検証が済んだら手元からも消す）。取り込み済みの会議は `docs/data/committee-minutes/<年>/scraped.txt`（`<開催日>|<スラッグ>`）で管理する。本番DBへのシード時に自動で追記されるので、こちらはコミットする。原文が再度必要なときは `committee_meetings.speeches[].text` を見る
+- **原文JSONはリポジトリに残さない**（gitignore済み。本番DBへの取り込みと検証が済んだら手元からも消す）。取り込み済みの会議は `docs/data/committee-minutes/<年>/scraped.txt`（`<開催日>|<スラッグ>`）で管理する。本番DBへのシード時に自動で追記されるので、こちらはコミットする。原文はDBにも保存しない（`speeches` は連番・種別・simpleText のみ、`raw_text` は空文字）。**AI生成と検証が終わるまで原文JSONを消さないこと**。再度必要なときは会議録検索システムから取り直す
 - 生成済み・未生成の確認: `ls docs/data/committee-minutes/2026/ai/` と、手元の原文JSON（無ければDBの `speeches[].simpleText`）の差分を見る
 - 会議の規模は元JSONの `segmentCount` で分かる。**200セグメント超の分科会は1会議ずつ**処理する
 
@@ -114,7 +114,7 @@ cp <メインリポジトリ>/.env.production ./.env.production
 #    POST https://api.supabase.com/v1/projects/xklzpkqtyeuqgawnzgrs/database/query  body={"query": <SQL>}
 #    （本番ref: xklzpkqtyeuqgawnzgrs。成功時 HTTP 201）
 
-# 2) 原文シード（source_document_id で冪等スキップ・publish_status=published で投入）
+# 2) 会議のシード（原文は保存しない。開催日×委員会で冪等スキップ・publish_status=published で投入）
 cd packages/seed && pnpm exec tsx --env-file=../../.env.production fukuoka/seed-committee-meetings.ts
 
 # 3) AI内容（要約・simpleText・トピック）反映

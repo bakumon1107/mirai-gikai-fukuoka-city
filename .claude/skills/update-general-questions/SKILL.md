@@ -48,7 +48,7 @@ curl -s -b cookies.txt -A "Mozilla/5.0" \
 
 ## 生テキストの保存先
 
-取得した全文は会期ごとに `docs/fukuoka/meeting-minutes/<会期名>/` に置く（例: `令和８年第１回定例会/2026-03-04_4日目.txt`）。このディレクトリは `.gitignore` 済みで、**全文はコミットしない**（質問者ごとの本文は `general_questions.raw_text` としてDBに入るため、リポジトリに二重に持たない）。取り込み作業中の作業ファイルとして手元にだけ置く。
+取得した全文は会期ごとに `docs/fukuoka/meeting-minutes/<会期名>/` に置く（例: `令和８年第１回定例会/2026-03-04_4日目.txt`）。このディレクトリは `.gitignore` 済みで、**全文はコミットせず、DBにも保存しない**。取り込み作業中の作業ファイルとして手元にだけ置き、公開後の確認まで済んだら消す。
 
 ## 中身の解析（日種別の判別とパース）
 
@@ -82,7 +82,7 @@ curl -s -b cookies.txt -A "Mozilla/5.0" \
 | `session_day` | 何日目か（数値） |
 | `question_order` | その日の中での質問順 |
 | `questioner_name` / `questioner_number` / `questioner_party` | 質問者情報 |
-| `raw_text` | 原文逐語録（その質問者の全発言＋答弁） |
+| `raw_text` | 空文字 `""` を入れる（原文は保存しない。列が NOT NULL のため省略不可） |
 | `summary` | 全体サマリー |
 | `topics` | トピック配列（下記JSON） |
 | `source_url` | 現状 null 運用（会議録検索システムのURLは一時IDを含みリンク切れしやすいため） |

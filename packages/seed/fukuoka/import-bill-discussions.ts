@@ -4,7 +4,8 @@
  * 議案質疑（定例会第１日）を bill_discussions に取り込み、
  * 議案カードの「議会での審議」欄に表示する総論を bills.discussion_overview_points に反映する。
  *
- * 質疑本文は会議録の全文テキストから行番号で切り出す。全文はリポジトリに置かず、
+ * 質疑本文は会議録の全文テキストから行番号で切り出し、発言者の照合と文字数の確認に使う。
+ * 原文はDBに保存しない。全文はリポジトリにも置かず、
  * 取り込み時にだけ手元に用意して `--minutes` で渡す（取得・テキスト化は update-bills スキル参照）。
  * 要約・答弁者・行範囲は JSON 側で管理する。
  *
@@ -66,11 +67,9 @@ type DiscussionRecord = {
   questioner_number: string;
   questioner_party: string | null;
   question_summary: string;
-  question_raw: string;
   answerer_role: string;
   answerer_name: null;
   answer_summary: string;
-  answer_raw: string;
   exchange_count: number;
 };
 
@@ -235,13 +234,11 @@ async function main() {
           questioner_number: entry.questionerNumber,
           questioner_party: entry.questionerParty,
           question_summary: entry.questionSummary,
-          question_raw: questionRaw,
           // 答弁者が複数の場合、役職と氏名を別フィールドに分けるとUIで
           // 「局長A・局長B・氏名A・氏名B」と並んでしまうため role 側にまとめる
           answerer_role: entry.answererRole,
           answerer_name: null,
           answer_summary: entry.answerSummary,
-          answer_raw: answerRaw,
           exchange_count: entry.exchangeCount,
         },
       });

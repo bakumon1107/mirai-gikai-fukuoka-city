@@ -19,7 +19,7 @@ description: 一般質問機能の設計・データ管理・UI決定事項の�
 **要約のみを表示し、全文は市議会の公式会議録を参照してもらう**（2026-12-28 確定。原文切り替えトグルは廃止）。
 
 - `QuestionChatView`（トピックAIサマリーのチャット形式）＋ `OfficialMinutesReference`（会議録検索システムへの案内）
-- `raw_text` はDBに残すが、画面には出さず web の取得対象にも含めない
+- 原文はDBにも保存しない。`raw_text` 列は NOT NULL 制約のため空文字を入れる
 
 ## カテゴリ分類（9カテゴリ）
 
@@ -74,7 +74,7 @@ web/src/features/general-questions/
 ```text
 docs/fukuoka/meeting-minutes/<会期名>/   # 会議録全文テキスト（会期・日別）。gitignore済み・取り込み時に手元にだけ置く
 ```
-全文はリポジトリに残さない。質問者ごとの本文は `general_questions.raw_text`、議案質疑の本文は `bill_discussions.question_raw` / `answer_raw` としてDBに入っている。
+全文はリポジトリにもDBにも残さない（2026-12-28 にDBの原文も消去）。`general_questions.raw_text`・`bill_discussions.question_raw` / `answer_raw` は列だけ残っており中身は空。原文が必要なときは会議録検索システムから取り直す。
 （旧: mirai-gikai-fukuoka-master-data リポジトリの output/ に r7-5 の中間JSONがあったが、現在ローカルに存在しない）
 
 ### publish_status の管理
