@@ -27,7 +27,7 @@ docs/data/committee-minutes/<年>/ai/<DocumentID>.json                 ← パ�
 committee_meetings.summary / speeches[].simpleText / committee_meeting_topics
 ```
 
-- **原文JSONはリポジトリに残さない**（gitignore済み。本番DBへの取り込みと検証が済んだら手元からも消す）。取得済みの会議は `docs/data/committee-minutes/<年>/scraped.txt`（`<開催日>|<スラッグ>`）で管理し、こちらはコミットする。原文が再度必要なときは `committee_meetings.speeches[].text` を見る
+- **原文JSONはリポジトリに残さない**（gitignore済み。本番DBへの取り込みと検証が済んだら手元からも消す）。取り込み済みの会議は `docs/data/committee-minutes/<年>/scraped.txt`（`<開催日>|<スラッグ>`）で管理する。本番DBへのシード時に自動で追記されるので、こちらはコミットする。原文が再度必要なときは `committee_meetings.speeches[].text` を見る
 - 生成済み・未生成の確認: `ls docs/data/committee-minutes/2026/ai/` と、手元の原文JSON（無ければDBの `speeches[].simpleText`）の差分を見る
 - 会議の規模は元JSONの `segmentCount` で分かる。**200セグメント超の分科会は1会議ずつ**処理する
 

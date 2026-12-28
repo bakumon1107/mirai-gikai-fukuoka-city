@@ -83,7 +83,13 @@ export default async function GeneralQuestionDetailPage({ params }: Props) {
         </p>
       )}
 
-      <QuestionChatView topics={question.topics} />
+      {question.topics.length > 0 ? (
+        <QuestionChatView topics={question.topics} />
+      ) : (
+        <p className="text-sm text-mirai-text-muted">
+          質問と答弁の要約は準備中です。
+        </p>
+      )}
 
       <div className="mt-8">
         <OfficialMinutesReference

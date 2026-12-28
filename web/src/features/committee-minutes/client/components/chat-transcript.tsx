@@ -12,13 +12,14 @@ function isRightSide(speech: CommitteeSpeech): boolean {
 }
 
 function SpeechBubble({ speech }: { speech: CommitteeSpeech }) {
-  if (!speech.simpleText) return null;
-
   const right = isRightSide(speech);
   const badgeLabel = right ? "答弁" : "質疑・意見";
   const speakerLabel = right ? "執行部" : "委員";
   // 空行ごとに吹き出しを分ける
-  const paragraphs = splitBubbleParagraphs(speech.simpleText);
+  const paragraphs = splitBubbleParagraphs(
+    speech.simpleText ??
+      "（この発言のわかりやすい表現は準備中です。公式の会議録をご覧ください）"
+  );
 
   return (
     <div className={`flex ${right ? "justify-end" : "justify-start"}`}>

@@ -7,15 +7,15 @@ import type { CommitteeMeetingDetail } from "../../shared/types";
 import { buildTranscriptSections } from "../../shared/utils/build-transcript-sections";
 import { formatJapaneseDate } from "../../shared/utils/format-japanese-date";
 import { getOfficialMeetingCategory } from "../../shared/utils/official-meeting-category";
-import { filterReadableSpeeches } from "../../shared/utils/public-speeches";
 
 type Props = {
   meeting: CommitteeMeetingDetail;
 };
 
 export function TranscriptView({ meeting }: Props) {
+  // わかりやすい表現が無い発言も渡し、抜けていることが読者に分かるようにする
   const sections = buildTranscriptSections(
-    filterReadableSpeeches(meeting.speeches),
+    meeting.speeches.filter((s) => s.speakerType !== "note"),
     meeting.topics
   ).filter((section) => section.speeches.length > 0);
 

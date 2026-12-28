@@ -17,6 +17,7 @@ type Props = {
 export function MeetingDetailView({ meeting }: Props) {
   const transcriptPath = `/committees/${meeting.committeeSlug}/${meeting.sourceDocumentId}/transcript`;
   const readableCount = filterReadableSpeeches(meeting.speeches).length;
+  const hasExchange = meeting.speeches.some((s) => s.speakerType !== "note");
 
   // 議題の範囲（seq）で発言を分割し、議題を持つセクションだけを議題リストに使う
   const topicSections = buildTranscriptSections(
@@ -56,7 +57,9 @@ export function MeetingDetailView({ meeting }: Props) {
       {topicSections.length === 0 ? (
         <div className="rounded-2xl border border-mirai-border bg-white p-5">
           <p className="text-sm text-mirai-text-secondary leading-relaxed">
-            この会議では、委員長の選出など会議を運営するための手続きが中心でした。くわしい内容は公式の会議録をご覧ください。
+            {hasExchange
+              ? "この会議の要約は準備中です。くわしい内容は公式の会議録をご覧ください。"
+              : "この会議では、委員長の選出など会議を運営するための手続きが中心でした。くわしい内容は公式の会議録をご覧ください。"}
           </p>
         </div>
       ) : (

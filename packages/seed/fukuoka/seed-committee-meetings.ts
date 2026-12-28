@@ -15,7 +15,12 @@
  *   pnpm exec tsx --env-file=../../.env fukuoka/seed-committee-meetings.ts
  */
 
-import { readdirSync, readFileSync } from "node:fs";
+import {
+  appendFileSync,
+  existsSync,
+  readdirSync,
+  readFileSync,
+} from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { createAdminClient } from "../shared/helper";
@@ -48,6 +53,21 @@ type MeetingJson = {
   rawText: string;
 };
 
+/**
+ * 取り込み済みの会議を scraped.txt に記録する（スクレイパーが再取得を避けるために読む）。
+ * ローカルDBへの投入だけで記録すると、原文JSONを消した後に本番へ入れられなくなるため、
+ * 本番DBに入った会議だけを記録する。
+ */
+function recordSeeded(meeting: MeetingJson): void {
+  if (/localhost|127\.0\.0\.1/.test(process.env.SUPABASE_URL ?? "")) return;
+  const path = join(DATA_DIR, "scraped.txt");
+  const key = `${meeting.meetingDate}|${meeting.committee.slug}`;
+  const recorded = existsSync(path)
+    ? readFileSync(path, "utf-8").split("\n")
+    : [];
+  if (!recorded.includes(key)) appendFileSync(path, `${key}\n`);
+}
+
 async function main(): Promise<void> {
   const supabase = createAdminClient();
 
@@ -75,6 +95,7 @@ async function main(): Promise<void> {
       throw new Error(`既存確認に失敗 (${file}): ${existingError.message}`);
     }
     if (existing) {
+      recordSeeded(meeting);
       skipped++;
       continue;
     }
@@ -99,6 +120,7 @@ async function main(): Promise<void> {
       throw new Error(`会議の投入に失敗 (${file}): ${meetingError.message}`);
     }
 
+    recordSeeded(meeting);
     inserted++;
     console.log(`投入: ${file}（${meeting.speeches.length}セグメント）`);
   }

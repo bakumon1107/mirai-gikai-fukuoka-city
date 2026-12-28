@@ -17,13 +17,13 @@
  * - 取得済みの会議（開催日 × 委員会）はスキップするため再実行しても差分のみ取得する
  *   ※DocumentIDは市が随時振り直すため、突合のキーには使わない
  * - 原文JSONは作業用（gitignore済み）。DBへ取り込んだら消す。
- *   取得済みの記録は scraped.txt に残るので、こちらをコミットする
+ *   取り込み済みの記録は seed-committee-meetings.ts が scraped.txt に残す
  */
 
 import {
-  appendFileSync,
   existsSync,
   mkdirSync,
+  readdirSync,
   readFileSync,
   writeFileSync,
 } from "node:fs";
@@ -41,7 +41,7 @@ import {
   type Segment,
 } from "./parse-committee-minutes";
 
-/** 取得済み会議の一覧（1行1会議。コミット対象） */
+/** 本番DBへ取り込み済みの会議の一覧（1行1会議。コミット対象） */
 const SCRAPED_LIST_FILE = "scraped.txt";
 const BASE_URL = "https://www.city.fukuoka.fukuoka.dbsr.jp";
 const WAIT_MS = 5000;
@@ -189,8 +189,8 @@ class DbsrClient {
 }
 
 /**
- * 取得済み会議のキー（`<開催日>|<委員会slug>`）を一覧ファイルから読む。
- * 原文JSONは取り込み後に消すため、ファイルの有無では判定できない。
+ * 取得済み会議のキー（`<開催日>|<委員会slug>`）を集める。
+ * 原文JSONは取り込み後に消すため、取り込み済みの一覧と手元のJSONの両方を見る。
  *
  * DocumentIDは委員会ごとの連番ブロックで管理されており、前のブロックに文書が
  * 追加されると後続が全てずれる（市が新しい議事録を公開するたびに起きる）。
@@ -198,9 +198,17 @@ class DbsrClient {
  * 突合は必ず（開催日 × 委員会）で行う。
  */
 function loadScrapedKeys(outDir: string): Set<string> {
-  const path = join(outDir, SCRAPED_LIST_FILE);
-  if (!existsSync(path)) return new Set();
-  return new Set(readFileSync(path, "utf-8").split("\n").filter(Boolean));
+  const listPath = join(outDir, SCRAPED_LIST_FILE);
+  const keys = new Set<string>(
+    existsSync(listPath)
+      ? readFileSync(listPath, "utf-8").split("\n").filter(Boolean)
+      : []
+  );
+  for (const name of readdirSync(outDir)) {
+    const m = name.match(/^(\d{4}-\d{2}-\d{2})_(.+)_\d+\.json$/);
+    if (m) keys.add(`${m[1]}|${m[2]}`);
+  }
+  return keys;
 }
 
 async function main(): Promise<void> {
@@ -301,10 +309,6 @@ async function main(): Promise<void> {
 
     const fileName = `${doc.date}_${committee.slug}_${doc.documentId}.json`;
     writeFileSync(join(outDir, fileName), `${JSON.stringify(json, null, 2)}\n`);
-    appendFileSync(
-      join(outDir, SCRAPED_LIST_FILE),
-      `${doc.date}|${committee.slug}\n`
-    );
     saved++;
     console.log(`保存: ${fileName}（${speeches.length}セグメント）`);
   }

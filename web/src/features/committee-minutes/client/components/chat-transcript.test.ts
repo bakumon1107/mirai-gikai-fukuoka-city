@@ -45,9 +45,9 @@ describe("ChatTranscript", () => {
     expect(countBubbles(html)).toBe(1);
   });
 
-  it("わかりやすい表現が無い発言は吹き出しを出さない", () => {
+  it("わかりやすい表現が無い発言は準備中と表示する", () => {
     const html = render([{ seq: 1, voiceNo: 1, speakerType: "member" }]);
-    expect(countBubbles(html)).toBe(0);
-    expect(html).not.toContain("質疑・意見");
+    expect(countBubbles(html)).toBe(1);
+    expect(html).toContain("準備中です");
   });
 });
