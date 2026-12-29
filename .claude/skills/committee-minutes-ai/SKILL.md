@@ -130,7 +130,9 @@ cd /path/to/worktree && pnpm exec dotenv -e .env -- pnpm --filter web dev  # por
 # 0) worktreeに .env.production を用意（無ければ）
 cp <メインリポジトリ>/.env.production ./.env.production
 
-# 1) スキーマ適用（テーブルが未作成のときだけ）: Management API で当該マイグSQLのみ実行
+# 1) スキーマ適用（未適用のマイグレーションがあるときだけ）: Management API で当該マイグSQLのみ実行
+#    テーブルがあっても列の追加が漏れていることがある。画面のデプロイより先に適用する
+#    確認例: REST で committee_meeting_topics?select=exchanges&limit=1 が 200 なら列はある
 #    ※ jq が無い環境が多いので Node で投げる。SUPABASE_ACCESS_TOKEN は .env.production にある。
 #    POST https://api.supabase.com/v1/projects/xklzpkqtyeuqgawnzgrs/database/query  body={"query": <SQL>}
 #    （本番ref: xklzpkqtyeuqgawnzgrs。成功時 HTTP 201）

@@ -58,6 +58,13 @@ async function main(): Promise<void> {
   for (const file of files) {
     const patch: AiPatch = JSON.parse(readFileSync(join(AI_DIR, file), "utf-8"));
 
+    // 余った議題は件数を基準に消すため、連番でないと書いたばかりの議題を消してしまう
+    if (patch.topics?.some((t, i) => t.topicOrder !== i + 1)) {
+      throw new Error(
+        `topicOrderが1からの連番ではありません (DocumentID=${patch.documentId})`
+      );
+    }
+
     const { data: meeting, error: updateError } = await supabase
       .from("committee_meetings")
       .update({ summary: patch.meetingSummary })
