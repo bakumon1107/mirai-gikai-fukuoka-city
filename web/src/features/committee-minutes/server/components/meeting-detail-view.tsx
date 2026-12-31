@@ -1,11 +1,13 @@
 import "server-only";
 import { ArrowLeft, ArrowRight, CalendarDays, FileText } from "lucide-react";
 import Link from "next/link";
+import { OfficialMinutesReference } from "@/components/official-minutes-reference";
 import type { CommitteeMeetingDetail } from "../../shared/types";
 import { buildTranscriptSections } from "../../shared/utils/build-transcript-sections";
 import { getCommitteeTypeLabel } from "../../shared/utils/committee-type";
 import { countSpeechTypes } from "../../shared/utils/count-speech-types";
 import { formatJapaneseDate } from "../../shared/utils/format-japanese-date";
+import { getOfficialMeetingCategory } from "../../shared/utils/official-meeting-category";
 
 type Props = {
   meeting: CommitteeMeetingDetail;
@@ -13,9 +15,8 @@ type Props = {
 
 export function MeetingDetailView({ meeting }: Props) {
   const transcriptPath = `/committees/${meeting.committeeSlug}/${meeting.sourceDocumentId}/transcript`;
-  const exchangeCount = meeting.speeches.filter(
-    (s) => s.speakerType !== "note"
-  ).length;
+  const hasExchangeSummary = meeting.topics.some((t) => t.exchanges.length > 0);
+  const hasExchange = meeting.speeches.some((s) => s.speakerType !== "note");
 
   // 議題の範囲（seq）で発言を分割し、議題を持つセクションだけを議題リストに使う
   const topicSections = buildTranscriptSections(
@@ -55,7 +56,9 @@ export function MeetingDetailView({ meeting }: Props) {
       {topicSections.length === 0 ? (
         <div className="rounded-2xl border border-mirai-border bg-white p-5">
           <p className="text-sm text-mirai-text-secondary leading-relaxed">
-            この会議では、委員長の選出など会議を運営するための手続きが中心でした。くわしい内容は「発言のやり取り」をご覧ください。
+            {hasExchange
+              ? "この会議の要約は準備中です。くわしい内容は公式の会議録をご覧ください。"
+              : "この会議では、委員長の選出など会議を運営するための手続きが中心でした。くわしい内容は公式の会議録をご覧ください。"}
           </p>
         </div>
       ) : (
@@ -94,15 +97,17 @@ export function MeetingDetailView({ meeting }: Props) {
                       答弁 {counts.executive}件
                     </span>
                   </div>
-                  <div className="mt-3 pl-9">
-                    <Link
-                      href={`${transcriptPath}#topic-${topic.topicOrder}`}
-                      className="inline-flex items-center gap-1 text-sm font-medium text-primary-accent hover:underline"
-                    >
-                      このやり取りを読む
-                      <ArrowRight className="w-3.5 h-3.5" />
-                    </Link>
-                  </div>
+                  {topic.exchanges.length > 0 && (
+                    <div className="mt-3 pl-9">
+                      <Link
+                        href={`${transcriptPath}#topic-${topic.topicOrder}`}
+                        className="inline-flex items-center gap-1 text-sm font-medium text-primary-accent hover:underline"
+                      >
+                        質疑と答弁の要点を読む
+                        <ArrowRight className="w-3.5 h-3.5" />
+                      </Link>
+                    </div>
+                  )}
                 </li>
               );
             })}
@@ -110,18 +115,28 @@ export function MeetingDetailView({ meeting }: Props) {
         </section>
       )}
 
-      <div className="rounded-2xl border border-mirai-border bg-white p-5">
-        <Link
-          href={transcriptPath}
-          className="inline-flex items-center gap-2 font-bold text-primary-accent hover:underline"
-        >
-          <FileText className="w-4 h-4" />
-          発言のやり取りを読む（質疑・答弁{exchangeCount}件）
-        </Link>
-        <p className="mt-2 text-xs text-mirai-text-muted">
-          チャット形式で会議のやり取りを読めます。わかりやすい表現と原文を切り替えられます。
-        </p>
-      </div>
+      {hasExchangeSummary && (
+        <div className="rounded-2xl border border-mirai-border bg-white p-5">
+          <Link
+            href={transcriptPath}
+            className="inline-flex items-center gap-2 font-bold text-primary-accent hover:underline"
+          >
+            <FileText className="w-4 h-4" />
+            質疑と答弁の要点をまとめて読む
+          </Link>
+          <p className="mt-2 text-xs text-mirai-text-muted">
+            委員の質問と市の答弁を、論点ごとの要約にしてチャット形式で読めます。
+          </p>
+        </div>
+      )}
+
+      <OfficialMinutesReference
+        meetingCategory={getOfficialMeetingCategory(
+          meeting.committeeName,
+          meeting.committeeType
+        )}
+        target={`${formatJapaneseDate(meeting.meetingDate)}の記録`}
+      />
     </div>
   );
 }

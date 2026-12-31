@@ -5,9 +5,10 @@ import type {
   CommitteeMeetingDetail,
   CommitteeMeetingSummary,
   CommitteeMeetingTopic,
-  CommitteeSpeech,
   CommitteeType,
 } from "../../shared/types";
+import { parseExchanges } from "../../shared/utils/parse-exchanges";
+import { toPublicSpeeches } from "../../shared/utils/public-speeches";
 
 type TopicRow = {
   id: string;
@@ -17,6 +18,8 @@ type TopicRow = {
   discussion_summary: string | null;
   start_voice_no: number | null;
   end_voice_no: number | null;
+  /** 詳細の取得時のみ含まれる */
+  exchanges?: unknown;
 };
 
 type MeetingRow = {
@@ -43,6 +46,7 @@ function mapTopics(rows: TopicRow[]): CommitteeMeetingTopic[] {
       discussionSummary: t.discussion_summary,
       startVoiceNo: t.start_voice_no,
       endVoiceNo: t.end_voice_no,
+      exchanges: parseExchanges(t.exchanges),
     }));
 }
 
@@ -69,7 +73,7 @@ function isMissingTableError(error: { code?: string | null }): boolean {
   return error.code === "42P01" || error.code === "PGRST205";
 }
 
-const LIST_SELECT = `
+const MEETING_COLUMNS = `
   id,
   committee_name,
   committee_slug,
@@ -77,9 +81,25 @@ const LIST_SELECT = `
   meeting_date,
   title,
   source_document_id,
-  summary,
-  committee_meeting_topics (*)
+  summary
 ` as const;
+
+const TOPIC_COLUMNS = `
+  id,
+  topic_order,
+  title,
+  summary,
+  discussion_summary,
+  start_voice_no,
+  end_voice_no
+` as const;
+
+/** 一覧用。質問・答弁の要点（exchanges）は使わないので取得しない */
+const LIST_SELECT =
+  `${MEETING_COLUMNS}, committee_meeting_topics (${TOPIC_COLUMNS})` as const;
+
+const DETAIL_SELECT =
+  `${MEETING_COLUMNS}, speeches, committee_meeting_topics (${TOPIC_COLUMNS}, exchanges)` as const;
 
 export async function findAllMeetings(): Promise<CommitteeMeetingSummary[]> {
   const supabase = createAdminClient();
@@ -120,7 +140,7 @@ export async function findMeetingByDocumentId(
   const supabase = createAdminClient();
   const { data, error } = await supabase
     .from("committee_meetings")
-    .select(`*, committee_meeting_topics (*)`)
+    .select(DETAIL_SELECT)
     .eq("source_document_id", documentId)
     .eq("publish_status", "published")
     .maybeSingle();
@@ -134,9 +154,7 @@ export async function findMeetingByDocumentId(
   const row = data as unknown as MeetingRow;
   return {
     ...mapSummary(row),
-    speeches: Array.isArray(row.speeches)
-      ? (row.speeches as CommitteeSpeech[])
-      : [],
+    speeches: toPublicSpeeches(row.speeches),
   };
 }
 

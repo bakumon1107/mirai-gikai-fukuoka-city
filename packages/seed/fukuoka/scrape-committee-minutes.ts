@@ -16,9 +16,17 @@
  * - タイトルから委員会を特定し、対象年・対象委員会のみを保存する
  * - 取得済みの会議（開催日 × 委員会）はスキップするため再実行しても差分のみ取得する
  *   ※DocumentIDは市が随時振り直すため、突合のキーには使わない
+ * - 原文JSONは作業用（gitignore済み）。DBへ取り込んだら消す。
+ *   取り込み済みの記録は seed-committee-meetings.ts が scraped.txt に残す
  */
 
-import { existsSync, mkdirSync, readdirSync, writeFileSync } from "node:fs";
+import {
+  existsSync,
+  mkdirSync,
+  readdirSync,
+  readFileSync,
+  writeFileSync,
+} from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import {
@@ -33,6 +41,8 @@ import {
   type Segment,
 } from "./parse-committee-minutes";
 
+/** 本番DBへ取り込み済みの会議の一覧（1行1会議。コミット対象） */
+const SCRAPED_LIST_FILE = "scraped.txt";
 const BASE_URL = "https://www.city.fukuoka.fukuoka.dbsr.jp";
 const WAIT_MS = 5000;
 /** 429/503・タイムアウト時のリトライ待ち時間（秒） */
@@ -179,7 +189,8 @@ class DbsrClient {
 }
 
 /**
- * 取得済み会議のキー（`<開催日>|<委員会slug>`）をファイル名から復元する。
+ * 取得済み会議のキー（`<開催日>|<委員会slug>`）を集める。
+ * 原文JSONは取り込み後に消すため、取り込み済みの一覧と手元のJSONの両方を見る。
  *
  * DocumentIDは委員会ごとの連番ブロックで管理されており、前のブロックに文書が
  * 追加されると後続が全てずれる（市が新しい議事録を公開するたびに起きる）。
@@ -187,8 +198,12 @@ class DbsrClient {
  * 突合は必ず（開催日 × 委員会）で行う。
  */
 function loadScrapedKeys(outDir: string): Set<string> {
-  if (!existsSync(outDir)) return new Set();
-  const keys = new Set<string>();
+  const listPath = join(outDir, SCRAPED_LIST_FILE);
+  const keys = new Set<string>(
+    existsSync(listPath)
+      ? readFileSync(listPath, "utf-8").split("\n").filter(Boolean)
+      : []
+  );
   for (const name of readdirSync(outDir)) {
     const m = name.match(/^(\d{4}-\d{2}-\d{2})_(.+)_\d+\.json$/);
     if (m) keys.add(`${m[1]}|${m[2]}`);

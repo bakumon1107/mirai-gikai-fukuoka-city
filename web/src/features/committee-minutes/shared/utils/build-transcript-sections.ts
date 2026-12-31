@@ -1,6 +1,6 @@
 import type { CommitteeMeetingTopic, CommitteeSpeech } from "../types";
 
-/** 原文ページの1セクション（議題見出し＋その範囲の発言） */
+/** やり取りページの1セクション（議題見出し＋その範囲の発言） */
 export type TranscriptSection = {
   /** 対応する議題。冒頭の記録や議題が無い会議はnull */
   topic: CommitteeMeetingTopic | null;

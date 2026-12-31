@@ -9,7 +9,9 @@
  *  - startSeq <= endSeq
  *  - topicOrder 昇順で範囲が重複せず、すき間なく連続（前議題の endSeq + 1 == 次議題の startSeq）
  *  - すべての非noteセグメントがいずれか1議題の範囲に属する（被覆漏れ・範囲外なし）
+ *    ※原文JSONが手元にある文書のみ（取り込み後に消した文書は省略）
  *  - title / summary が空でない
+ *  - exchanges（論点ごとの質問・答弁の要点）が1件以上あり、中身が空でない
  *  - 簡体字・繁体字の混入なし
  *
  * 使い方:
@@ -39,14 +41,17 @@ type Topic = {
   summary: string;
   startSeq: number;
   endSeq: number;
+  exchanges?: { question: string | null; answer: string | null }[];
 };
 type Patch = { documentId: number; topics?: Topic[] };
 type Segment = { seq: number; speakerType: string };
 
-function loadSourceSegments(documentId: number): Segment[] {
+/** 原文JSONを読む。取り込み後に消した文書は null */
+function loadSourceSegments(documentId: number): Segment[] | null {
   const files = readdirSync(DATA_DIR).filter(
     (f) => f.endsWith(`_${documentId}.json`)
   );
+  if (files.length === 0) return null;
   if (files.length !== 1) {
     throw new Error(
       `ソース文書が一意に定まりません (DocumentID=${documentId}): ${files.length}件`
@@ -77,6 +82,14 @@ function validate(patch: Patch): string[] {
       );
     if (CN_CHARS.test(t.title) || CN_CHARS.test(t.summary))
       errors.push(`簡体字混入の可能性: order=${t.topicOrder}`);
+    if (!t.exchanges || t.exchanges.length === 0)
+      errors.push(`exchangesが空: order=${t.topicOrder}`);
+    for (const e of t.exchanges ?? []) {
+      if (!e.question?.trim() && !e.answer?.trim())
+        errors.push(`質問も答弁も空のexchange: order=${t.topicOrder}`);
+      if (CN_CHARS.test(`${e.question ?? ""}${e.answer ?? ""}`))
+        errors.push(`exchangesに簡体字混入の可能性: order=${t.topicOrder}`);
+    }
   });
 
   // 範囲の重複・連続
@@ -95,6 +108,10 @@ function validate(patch: Patch): string[] {
 
   // 非noteセグメントの被覆
   const segs = loadSourceSegments(patch.documentId);
+  if (!segs) {
+    console.log(`原文なし ${patch.documentId}: 発言の被覆チェックは省略`);
+    return errors;
+  }
   const nonNote = segs.filter((s) => s.speakerType !== "note").map((s) => s.seq);
   const first = topics[0].startSeq;
   const last = topics[topics.length - 1].endSeq;

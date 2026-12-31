@@ -234,8 +234,6 @@ export type Segment = {
   voiceNo: number;
   speakerType: SpeakerType;
   text: string;
-  /** わかりやすい表現（AI生成・確認後に apply-committee-ai-content で付与） */
-  simpleText?: string;
 };
 
 /** HTML実体参照を最低限デコードする */

@@ -3,7 +3,7 @@ import type { CommitteeMeetingTopic, CommitteeSpeech } from "../types";
 import { buildTranscriptSections } from "./build-transcript-sections";
 
 function speech(seq: number, voiceNo = seq): CommitteeSpeech {
-  return { seq, voiceNo, speakerType: "member", text: `t${seq}` };
+  return { seq, voiceNo, speakerType: "member" };
 }
 
 function topic(
@@ -19,6 +19,7 @@ function topic(
     discussionSummary: null,
     startVoiceNo,
     endVoiceNo,
+    exchanges: [],
   };
 }
 

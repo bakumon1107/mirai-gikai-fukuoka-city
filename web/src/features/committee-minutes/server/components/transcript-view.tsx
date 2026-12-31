@@ -1,19 +1,17 @@
 import "server-only";
-import { ArrowLeft, ExternalLink } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 import Link from "next/link";
-import { ChatTranscript } from "../../client/components/chat-transcript";
-import { MINUTES_SEARCH_BY_MEETING_URL } from "../../shared/constants";
+import { OfficialMinutesReference } from "@/components/official-minutes-reference";
+import { TopicExchanges } from "../../client/components/topic-exchanges";
 import type { CommitteeMeetingDetail } from "../../shared/types";
-import { buildTranscriptSections } from "../../shared/utils/build-transcript-sections";
 import { formatJapaneseDate } from "../../shared/utils/format-japanese-date";
+import { getOfficialMeetingCategory } from "../../shared/utils/official-meeting-category";
 
 type Props = {
   meeting: CommitteeMeetingDetail;
 };
 
 export function TranscriptView({ meeting }: Props) {
-  const sections = buildTranscriptSections(meeting.speeches, meeting.topics);
-
   return (
     <div className="space-y-8">
       <div>
@@ -25,31 +23,28 @@ export function TranscriptView({ meeting }: Props) {
           会議のまとめへ戻る
         </Link>
         <h1 className="mt-3 text-xl sm:text-2xl font-bold text-mirai-text">
-          発言のやり取り
+          質疑と答弁の要点
         </h1>
         <p className="mt-1 text-sm text-mirai-text-secondary">
           {meeting.committeeName}・{formatJapaneseDate(meeting.meetingDate)}{" "}
           開催
         </p>
+        <p className="mt-2 text-xs text-mirai-text-muted">
+          会議録をもとに、AIが論点ごとに要約したものです。
+        </p>
       </div>
 
-      <ChatTranscript sections={sections} />
+      <TopicExchanges
+        topics={meeting.topics.filter((t) => t.exchanges.length > 0)}
+      />
 
-      <p className="text-xs text-mirai-text-muted">
-        出典:{" "}
-        <a
-          href={MINUTES_SEARCH_BY_MEETING_URL}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex items-center gap-1 text-primary-accent hover:underline"
-        >
-          福岡市議会 会議録検索システム
-          <ExternalLink className="size-3" />
-        </a>
-        <br />
-        「会議名でさがす」で{meeting.committeeName}を選ぶと、
-        {formatJapaneseDate(meeting.meetingDate)}の記録を確認できます。
-      </p>
+      <OfficialMinutesReference
+        meetingCategory={getOfficialMeetingCategory(
+          meeting.committeeName,
+          meeting.committeeType
+        )}
+        target={`${formatJapaneseDate(meeting.meetingDate)}の記録`}
+      />
     </div>
   );
 }
