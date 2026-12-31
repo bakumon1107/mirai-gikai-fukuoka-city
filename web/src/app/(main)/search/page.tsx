@@ -19,7 +19,7 @@ export default async function SearchPage({ searchParams }: Props) {
   const results = query ? await loadSearchResults(query) : null;
 
   return (
-    <Container className="py-10">
+    <Container clearHeader className="py-10">
       <h1 className="text-2xl font-bold text-mirai-text mb-6">検索</h1>
       <Suspense>
         <SearchForm />

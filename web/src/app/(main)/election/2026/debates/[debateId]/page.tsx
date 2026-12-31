@@ -52,7 +52,7 @@ export default async function DebatePage({ params, searchParams }: Props) {
   }
 
   return (
-    <Container className="py-8">
+    <Container clearHeader className="py-8">
       <DebateView
         debate={data.debate}
         phase={data.phase}

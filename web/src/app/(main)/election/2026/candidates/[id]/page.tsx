@@ -53,7 +53,7 @@ export default async function CandidateDetailPage({
   }
 
   return (
-    <Container className="py-8">
+    <Container clearHeader className="py-8">
       <CandidateDetailView
         candidate={data.candidate}
         phase={data.phase}

@@ -55,7 +55,7 @@ export default async function GeneralQuestionDetailPage({ params }: Props) {
     DAY_LABELS[question.session_day] ?? `第${question.session_day}日`;
 
   return (
-    <Container className="py-8 max-w-2xl">
+    <Container clearHeader className="py-8 max-w-2xl">
       <div className="mb-4">
         <Link
           href={backHref}
