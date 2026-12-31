@@ -18,7 +18,7 @@ export default async function ElectionTopPage() {
   const { phase, questionsSlug } = await getElectionTopPageData();
 
   return (
-    <Container className="py-8">
+    <Container clearHeader className="py-8">
       <ElectionTopView phase={phase} questionsSlug={questionsSlug} />
     </Container>
   );

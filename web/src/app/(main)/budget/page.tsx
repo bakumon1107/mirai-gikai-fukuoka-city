@@ -13,7 +13,7 @@ export default async function BudgetIndexPage() {
   const sessions = await getSessionsWithBudget();
 
   return (
-    <Container className="py-10">
+    <Container clearHeader className="py-10">
       <div className="mb-8">
         <h1 className="text-2xl font-bold text-mirai-text">過去の予算一覧</h1>
         <p className="mt-2 text-sm text-mirai-text-secondary">

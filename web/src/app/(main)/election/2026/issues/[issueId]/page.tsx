@@ -45,7 +45,7 @@ export default async function IssueComparePage({ params }: Props) {
   }
 
   return (
-    <Container className="py-8">
+    <Container clearHeader className="py-8">
       <IssueCompareView
         issue={data.issue}
         phase={data.phase}

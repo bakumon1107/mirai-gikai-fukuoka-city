@@ -20,7 +20,7 @@ export default async function CommitteeMeetingPage({ params }: Props) {
   }
 
   return (
-    <Container className="py-8">
+    <Container clearHeader className="py-8">
       <MeetingDetailView meeting={meeting} />
     </Container>
   );

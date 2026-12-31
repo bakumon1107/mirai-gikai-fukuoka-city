@@ -54,7 +54,8 @@ export async function PublicOpinionsPage({ billId }: PublicOpinionsPageProps) {
         </div>
       )}
 
-      <Container>
+      {/* 画像がある議案では、固定ヘッダーは画像の上に重なる */}
+      <Container clearHeader={!bill.thumbnail_url}>
         {/* 法案タイトル */}
         <div className="py-6">
           <h1 className="text-2xl font-bold leading-[1.5] text-black">
