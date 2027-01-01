@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
-import { ChevronRight } from "lucide-react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { ArchiveLinkList } from "@/components/archive-link-list";
 import { Container } from "@/components/layouts/container";
 import { Button } from "@/components/ui/button";
 import { getDifficultyLevel } from "@/features/bill-difficulty/server/loaders/get-difficulty-level";
@@ -64,7 +64,7 @@ export default async function BudgetListPage({ params }: BudgetListPageProps) {
     : null;
 
   return (
-    <Container clearHeader className="py-10 pb-28">
+    <Container wide clearHeader className="py-10 pb-28">
       <div className="mb-8">
         <h1 className="text-2xl font-bold text-mirai-text">各局の重点施策</h1>
         <p className="mt-2 text-sm text-mirai-text-secondary">
@@ -81,15 +81,14 @@ export default async function BudgetListPage({ params }: BudgetListPageProps) {
           <h2 className="text-lg font-bold text-mirai-text mb-4">
             前年度の予算
           </h2>
-          <Link
-            href={`/budget/${prevSessionWithBudget.slug}`}
-            className="flex items-center justify-between py-4 px-2 hover:bg-mirai-surface-grouped rounded-lg transition-colors group"
-          >
-            <span className="font-bold text-mirai-text text-base">
-              {prevSessionWithBudget.name}
-            </span>
-            <ChevronRight className="h-5 w-5 text-mirai-text-muted group-hover:translate-x-0.5 transition-transform flex-shrink-0" />
-          </Link>
+          <ArchiveLinkList
+            items={[
+              {
+                href: `/budget/${prevSessionWithBudget.slug}`,
+                label: prevSessionWithBudget.name,
+              },
+            ]}
+          />
           <div className="mt-4 flex justify-center">
             <Button
               variant="outline"

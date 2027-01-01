@@ -41,12 +41,12 @@ export function CommitteeArchiveView({ meetings }: Props) {
           この委員会の記録は準備中です。
         </p>
       ) : (
-        <ul className="flex flex-col gap-4">
+        <ul className="grid gap-4 md:grid-cols-2 pc:grid-cols-3">
           {meetings.map((m) => (
             <li key={m.id}>
               <Link
                 href={`/committees/${m.committeeSlug}/${m.sourceDocumentId}`}
-                className="block rounded-2xl border border-mirai-border bg-white p-5 hover:border-primary/50 hover:shadow-md transition-all duration-200"
+                className="block h-full rounded-2xl border border-mirai-border bg-white p-5 hover:border-primary/50 hover:shadow-md transition-all duration-200"
               >
                 <div className="flex items-center gap-2 text-sm font-bold text-mirai-text">
                   <CalendarDays className="w-4 h-4 text-primary-accent" />

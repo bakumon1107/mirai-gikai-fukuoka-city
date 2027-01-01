@@ -1,6 +1,6 @@
-import { ChevronRight } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
+import { ArchiveLinkList } from "@/components/archive-link-list";
 import { Button } from "@/components/ui/button";
 import type { CouncilSession } from "@/features/council-sessions/shared/types";
 
@@ -55,24 +55,18 @@ export function PastSessionsSection({
             過去の定例会はまだ掲載されていません。
           </p>
         ) : (
-          <ul className="flex flex-col divide-y divide-mirai-border">
-            {visibleSessions.map((session) => {
-              if (!session.slug) return null;
-              return (
-                <li key={session.id}>
-                  <Link
-                    href={`/sessions/${session.slug}/bills`}
-                    className="flex items-center justify-between py-4 px-2 hover:bg-mirai-surface-grouped rounded-lg transition-colors group"
-                  >
-                    <span className="font-bold text-mirai-text text-base">
-                      {session.name}
-                    </span>
-                    <ChevronRight className="h-5 w-5 text-mirai-text-muted group-hover:translate-x-0.5 transition-transform flex-shrink-0" />
-                  </Link>
-                </li>
-              );
-            })}
-          </ul>
+          <ArchiveLinkList
+            items={visibleSessions.flatMap((session) =>
+              session.slug
+                ? [
+                    {
+                      href: `/sessions/${session.slug}/bills`,
+                      label: session.name,
+                    },
+                  ]
+                : []
+            )}
+          />
         )}
 
         <div className="flex justify-center">
@@ -94,24 +88,18 @@ export function PastSessionsSection({
         </div>
 
         {visibleBudgetSessions.length > 0 && (
-          <ul className="flex flex-col divide-y divide-mirai-border">
-            {visibleBudgetSessions.map((session) => {
-              if (!session.slug) return null;
-              return (
-                <li key={session.id}>
-                  <Link
-                    href={`/budget/${session.slug}`}
-                    className="flex items-center justify-between py-4 px-2 hover:bg-mirai-surface-grouped rounded-lg transition-colors group"
-                  >
-                    <span className="font-bold text-mirai-text text-base">
-                      {toBudgetLabel(session.name)}
-                    </span>
-                    <ChevronRight className="h-5 w-5 text-mirai-text-muted group-hover:translate-x-0.5 transition-transform flex-shrink-0" />
-                  </Link>
-                </li>
-              );
-            })}
-          </ul>
+          <ArchiveLinkList
+            items={visibleBudgetSessions.flatMap((session) =>
+              session.slug
+                ? [
+                    {
+                      href: `/budget/${session.slug}`,
+                      label: toBudgetLabel(session.name),
+                    },
+                  ]
+                : []
+            )}
+          />
         )}
 
         <div className="flex justify-center">

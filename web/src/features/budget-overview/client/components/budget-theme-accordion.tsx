@@ -42,7 +42,7 @@ function ThemeItem({ theme }: { theme: BudgetThemeWithInitiatives }) {
       </CollapsibleTrigger>
 
       <CollapsibleContent>
-        <ul className="mt-2 space-y-2 pl-2">
+        <ul className="mt-2 grid gap-2 pl-2 pc:grid-cols-2 pc:gap-x-6">
           {theme.initiatives.map((initiative) => (
             <li
               key={initiative.id}

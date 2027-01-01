@@ -31,7 +31,7 @@ export async function BillDetailHeader({
   const { shareUrl, shareMessage, thumbnailUrl } = await getBillShareData(bill);
 
   return (
-    <div className="mb-8 bg-white rounded-b-4xl">
+    <div className="mb-8 bg-white rounded-b-4xl md:overflow-hidden md:rounded-4xl">
       {bill.thumbnail_url ? (
         <div className="relative w-full h-72 md:h-80">
           <Image
@@ -39,15 +39,16 @@ export async function BillDetailHeader({
             alt={bill.name}
             fill
             className="object-cover"
-            sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+            sizes="(min-width: 1200px) 1200px, 100vw"
             priority
           />
         </div>
       ) : (
-        <div className="w-full h-20 bg-white-100" />
+        // スマホ幅で固定ヘッダーを避けるための余白。md以上は MainLayout が確保している
+        <div className="w-full h-20 md:h-0" />
       )}
 
-      <div className="px-4 pt-8 mb-3">
+      <div className="px-4 pt-8 mb-3 md:px-8">
         {bill.bill_number && (
           <p className="text-xs font-medium text-muted-foreground mb-1">
             {bill.bill_number}
@@ -73,7 +74,7 @@ export async function BillDetailHeader({
         </div>
       </div>
 
-      <div className="px-4 pb-8">
+      <div className="px-4 pb-8 md:px-8">
         {displaySummary && (
           <p className="mb-4 leading-relaxed">{displaySummary}</p>
         )}

@@ -72,7 +72,7 @@ export function QuestionChatView({ topics }: QuestionChatViewProps) {
         <div
           key={`${topic.title}-${i}`}
           id={`topic-${i}`}
-          className="flex flex-col gap-3 scroll-mt-20"
+          className="flex flex-col gap-3 scroll-mt-28"
         >
           <p className="text-center text-xs font-medium text-mirai-text-secondary bg-mirai-surface-muted rounded-full px-3 py-1 mx-auto">
             {topic.title}

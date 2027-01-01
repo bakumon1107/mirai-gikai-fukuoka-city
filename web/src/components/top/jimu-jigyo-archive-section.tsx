@@ -1,5 +1,5 @@
-import { ChevronRight } from "lucide-react";
 import Link from "next/link";
+import { ArchiveLinkList } from "@/components/archive-link-list";
 import { Button } from "@/components/ui/button";
 
 export function JimuJigyoArchiveSection() {
@@ -14,30 +14,18 @@ export function JimuJigyoArchiveSection() {
         </p>
       </div>
 
-      <ul className="flex flex-col divide-y divide-mirai-border">
-        <li>
-          <Link
-            href="/jimu-jigyo/r7"
-            className="flex items-center justify-between py-4 px-2 hover:bg-mirai-surface-grouped rounded-lg transition-colors group"
-          >
-            <span className="font-bold text-mirai-text text-base">
-              令和7年度（2025年度）事務事業評価
-            </span>
-            <ChevronRight className="h-5 w-5 text-mirai-text-muted group-hover:translate-x-0.5 transition-transform flex-shrink-0" />
-          </Link>
-        </li>
-        <li>
-          <Link
-            href="/jimu-jigyo/r6"
-            className="flex items-center justify-between py-4 px-2 hover:bg-mirai-surface-grouped rounded-lg transition-colors group"
-          >
-            <span className="font-bold text-mirai-text text-base">
-              令和6年度（2024年度）事務事業評価
-            </span>
-            <ChevronRight className="h-5 w-5 text-mirai-text-muted group-hover:translate-x-0.5 transition-transform flex-shrink-0" />
-          </Link>
-        </li>
-      </ul>
+      <ArchiveLinkList
+        items={[
+          {
+            href: "/jimu-jigyo/r7",
+            label: "令和7年度（2025年度）事務事業評価",
+          },
+          {
+            href: "/jimu-jigyo/r6",
+            label: "令和6年度（2024年度）事務事業評価",
+          },
+        ]}
+      />
 
       <div className="flex justify-center">
         <Button variant="outline" size="lg" asChild className="rounded-full">

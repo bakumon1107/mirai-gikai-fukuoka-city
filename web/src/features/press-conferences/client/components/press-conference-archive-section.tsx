@@ -1,7 +1,7 @@
 "use client";
 
-import { ChevronRight } from "lucide-react";
 import Link from "next/link";
+import { ArchiveLinkList } from "@/components/archive-link-list";
 import { Button } from "@/components/ui/button";
 import type { PressConference } from "../../shared/types";
 
@@ -23,27 +23,18 @@ export function PressConferenceArchiveSection({ pressConferences }: Props) {
         </p>
       </div>
 
-      <ul className="flex flex-col divide-y divide-mirai-border">
-        {pressConferences.map((pc) => {
+      <ArchiveLinkList
+        items={pressConferences.map((pc) => {
           const formattedDate = new Date(pc.heldAt).toLocaleDateString(
             "ja-JP",
             { year: "numeric", month: "long", day: "numeric" }
           );
-          return (
-            <li key={pc.id}>
-              <Link
-                href={`/press-conferences/${pc.slug}`}
-                className="flex items-center justify-between py-4 px-2 hover:bg-mirai-surface-grouped rounded-lg transition-colors group"
-              >
-                <span className="font-bold text-mirai-text text-base">
-                  {formattedDate} 定例記者会見
-                </span>
-                <ChevronRight className="h-5 w-5 text-mirai-text-muted group-hover:translate-x-0.5 transition-transform flex-shrink-0" />
-              </Link>
-            </li>
-          );
+          return {
+            href: `/press-conferences/${pc.slug}`,
+            label: `${formattedDate} 定例記者会見`,
+          };
         })}
-      </ul>
+      />
 
       <div className="flex justify-center">
         <Button variant="outline" size="lg" asChild className="rounded-full">

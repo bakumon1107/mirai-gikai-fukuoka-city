@@ -10,7 +10,25 @@ import {
 
 describe("isWidePage", () => {
   it.each([
+    "/",
+    "/search",
+    "/sessions",
+    "/sessions/r8-4/bills",
     "/sessions/r8-4/questions",
+    "/bills/abc-123",
+    "/preview/bills/abc-123",
+    "/questions/abc-123",
+    "/committees",
+    "/committees/soumu",
+    "/committees/soumu/123",
+    "/committees/soumu/123/transcript",
+    "/press-conferences",
+    "/press-conferences/2026-12-01",
+    "/budget",
+    "/budget/r8-1",
+    "/budget/r8-1/kodomo",
+    "/election/2026",
+    "/election/2026/issues/transport",
     "/jimu-jigyo",
     "/jimu-jigyo/r7",
     "/jimu-jigyo/r7/some-id",
@@ -21,7 +39,11 @@ describe("isWidePage", () => {
   it.each([
     "/faq",
     "/terms",
-    "/bills/abc-123",
+    "/privacy",
+    "/bills/abc-123/interview",
+    "/bills/abc-123/interview/chat",
+    "/bills/abc-123/opinions",
+    "/report/abc-123",
     "/jimu-jigyo-other",
   ])("700pxのままにする: %s", (path) => {
     expect(isWidePage(path)).toBe(false);

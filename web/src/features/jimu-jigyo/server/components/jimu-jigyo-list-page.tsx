@@ -35,7 +35,7 @@ export async function JimuJigyoListPage({
     : allRecords;
 
   return (
-    <div className="max-w-6xl mx-auto px-4 py-8 space-y-6">
+    <div className="max-w-[1200px] mx-auto px-4 py-8 space-y-6">
       {/* ヘッダー */}
       <div>
         <h1 className="text-2xl font-bold text-mirai-text">

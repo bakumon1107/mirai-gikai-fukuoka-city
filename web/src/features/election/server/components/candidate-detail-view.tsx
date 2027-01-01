@@ -234,7 +234,7 @@ export function CandidateDetailView({ candidate, phase, tab }: Props) {
       </nav>
 
       {tab === "profile" && (
-        <>
+        <div className="pc:grid pc:grid-cols-2">
           <section className="px-4 sm:px-6 py-7">
             <h2 className="text-base font-bold text-mirai-text">経歴</h2>
             <dl className="mt-3">
@@ -257,10 +257,10 @@ export function CandidateDetailView({ candidate, phase, tab }: Props) {
             </p>
           </section>
 
-          <section className="px-4 sm:px-6 pb-7">
+          <section className="px-4 sm:px-6 pb-7 pc:pt-7">
             <SnsChannels sns={candidate.sns} candidateName={candidate.name} />
           </section>
-        </>
+        </div>
       )}
 
       {tab === "policies" && (
@@ -331,7 +331,7 @@ export function CandidateDetailView({ candidate, phase, tab }: Props) {
               {ISSUES.length}
               分野すべてを同じ並び順で掲載しています。言及が確認できていない分野も「未表明」として省略せずに並べています。
             </p>
-            <div className="mt-4 flex flex-col gap-2.5">
+            <div className="mt-4 grid items-start gap-2.5 pc:grid-cols-2">
               {ISSUES.map((issue) => {
                 const position = candidate.positions[issue.id];
                 return (

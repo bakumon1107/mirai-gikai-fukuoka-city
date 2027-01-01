@@ -136,7 +136,7 @@ function ResultSection<T>({
           {items.length}件
         </span>
       </h2>
-      <div className="flex flex-col gap-3">
+      <div className="grid gap-3 md:grid-cols-2 pc:grid-cols-3">
         {visible.map((item, i) => renderCard(item, i))}
       </div>
       {remaining > 0 && !expanded && (

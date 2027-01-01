@@ -42,7 +42,7 @@ export function BannerAccordion({
         <ChevronDown className="h-5 w-5 shrink-0 text-mirai-text-muted transition-transform group-data-[state=open]:rotate-180" />
       </CollapsibleTrigger>
       <CollapsibleContent>
-        <div className="mt-3 flex flex-col gap-3">{children}</div>
+        <div className="mt-3 grid gap-3 pc:grid-cols-3">{children}</div>
       </CollapsibleContent>
     </Collapsible>
   );

@@ -18,7 +18,7 @@ export function PressConferenceList({ pressConferences }: Props) {
         </p>
       </div>
 
-      <div className="flex flex-col gap-3">
+      <div className="grid gap-3 md:grid-cols-2 pc:grid-cols-3">
         {pressConferences.map((pc) => {
           const announcements = pc.items.filter(
             (item) => item.itemType === "announcement"
@@ -35,7 +35,7 @@ export function PressConferenceList({ pressConferences }: Props) {
             <Link
               key={pc.id}
               href={`/press-conferences/${pc.slug}`}
-              className="group block rounded-2xl border border-mirai-border bg-white hover:border-primary/50 hover:shadow-md transition-all duration-200"
+              className="group flex flex-col rounded-2xl border border-mirai-border bg-white hover:border-primary/50 hover:shadow-md transition-all duration-200"
             >
               {/* お知らせバナー風ヘッダー */}
               <div className="rounded-t-2xl bg-gradient-to-r from-mirai-gradient-start to-mirai-gradient-end px-5 py-3 flex items-center justify-between">
@@ -49,7 +49,7 @@ export function PressConferenceList({ pressConferences }: Props) {
               </div>
 
               {/* 発表トピック一覧 */}
-              <div className="px-5 py-4 flex flex-col gap-3">
+              <div className="px-5 py-4 flex flex-1 flex-col gap-3">
                 {announcements.length > 0 && (
                   <div className="flex flex-col gap-2">
                     <div className="flex items-center gap-1.5 text-xs font-medium text-mirai-text-muted">
@@ -70,7 +70,7 @@ export function PressConferenceList({ pressConferences }: Props) {
                   </div>
                 )}
 
-                <div className="flex items-center justify-between pt-1 border-t border-mirai-border">
+                <div className="mt-auto flex items-center justify-between pt-1 border-t border-mirai-border">
                   <span className="text-xs text-mirai-text-muted">
                     質疑応答 {qaCount}件
                   </span>

@@ -8,7 +8,7 @@ type CurrentCouncilSessionProps = {
 export function CurrentCouncilSession({ session }: CurrentCouncilSessionProps) {
   return (
     <div className="w-full bg-mirai-surface-warm px-6 py-6">
-      <div className="flex items-center gap-5">
+      <div className="mx-auto flex max-w-[1136px] items-center gap-5">
         <div className="flex items-center gap-4 flex-1">
           <h2 className="text-xl font-bold text-gray-800 leading-[0.9]">
             本日は

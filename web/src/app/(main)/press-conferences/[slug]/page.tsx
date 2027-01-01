@@ -16,7 +16,7 @@ export default async function PressConferencePage({ params }: Props) {
   }
 
   return (
-    <Container clearHeader className="py-8">
+    <Container wide clearHeader className="py-8">
       <PressConferenceDetail pressConference={pressConference} />
     </Container>
   );

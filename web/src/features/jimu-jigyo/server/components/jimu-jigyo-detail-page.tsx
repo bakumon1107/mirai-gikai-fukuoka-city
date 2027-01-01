@@ -67,7 +67,7 @@ export function JimuJigyoDetailPage({ record, basePath, year }: Props) {
       : null;
 
   return (
-    <div className="max-w-4xl mx-auto px-4 py-8 space-y-10">
+    <div className="max-w-[1200px] mx-auto px-4 py-8 space-y-10">
       {/* 戻るリンク */}
       <Link
         href={basePath}
@@ -149,11 +149,11 @@ export function JimuJigyoDetailPage({ record, basePath, year }: Props) {
         </div>
 
         {allKpis.length > 0 && (
-          <div className="space-y-6">
+          <div className="grid gap-6 pc:grid-cols-2">
             {allKpis.map((kpi) => (
               <div
                 key={`${kpi.kpiType}-${kpi.内容}`}
-                className="border border-mirai-border rounded-lg p-4 space-y-3"
+                className="min-w-0 border border-mirai-border rounded-lg p-4 space-y-3"
               >
                 <div className="flex items-start gap-2">
                   <span className="text-xs px-2 py-0.5 rounded-full bg-mirai-surface border border-mirai-border text-mirai-text-muted shrink-0">

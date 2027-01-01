@@ -1,22 +1,25 @@
 "use client";
 
 import { ChevronDown } from "lucide-react";
-import { useState } from "react";
 import { Button } from "@/components/ui/button";
+import { useOpenOnHash } from "@/hooks/use-open-on-hash";
 import type { PressConferenceItem } from "../../shared/types";
 import { TurnBubble } from "./turn-bubble";
 
 type Props = {
+  /** 目次から飛んでくるための要素の id */
+  id: string;
   item: PressConferenceItem;
   defaultOpen?: boolean;
 };
 
-export function QaItem({ item, defaultOpen = false }: Props) {
-  const [isOpen, setIsOpen] = useState(defaultOpen);
+export function QaItem({ id, item, defaultOpen = false }: Props) {
+  const [isOpen, setIsOpen] = useOpenOnHash(id, defaultOpen);
 
   return (
     <div
-      className={`rounded-2xl overflow-hidden transition-shadow ${
+      id={id}
+      className={`scroll-mt-28 rounded-2xl overflow-hidden transition-shadow ${
         isOpen
           ? "shadow-md border border-primary/30"
           : "border border-mirai-border bg-white hover:border-primary/40 hover:shadow-sm"

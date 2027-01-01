@@ -6,7 +6,7 @@ export default async function PressConferencesPage() {
   const pressConferences = await getPressConferences();
 
   return (
-    <Container clearHeader className="py-8">
+    <Container wide clearHeader className="py-8">
       <PressConferenceList pressConferences={pressConferences} />
     </Container>
   );

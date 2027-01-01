@@ -78,13 +78,13 @@ export function ElectionTopView({ phase, questionsSlug }: Props) {
             <br />
             {noun}と争点
           </h1>
-          <p className="mt-3.5 max-w-[430px] text-[13px] leading-[1.95] text-mirai-text-secondary">
+          <p className="mt-3.5 max-w-[430px] pc:max-w-[720px] text-[13px] leading-[1.95] text-mirai-text-secondary">
             11月15日の選挙では、当選に必要な法定得票数（有効投票総数の4分の1）に届いた人がおらず、再選挙が行われます。再選挙への出馬の意向が確認できた人の公表内容を、
             {ISSUES.length}
             の分野で同じ物差しに並べています。評価や推薦は行いません。
           </p>
 
-          <ol className="mt-6 grid grid-cols-2 gap-1.5">
+          <ol className="mt-6 grid grid-cols-2 gap-1.5 pc:grid-cols-3">
             {RERUN_CANDIDATES.map((candidate) => (
               <li key={candidate.id}>
                 <Link
@@ -228,12 +228,12 @@ export function ElectionTopView({ phase, questionsSlug }: Props) {
         />
       </section>
 
-      <section className="flex flex-col gap-3 px-4 sm:px-6 pb-8 pt-4">
+      <section className="grid gap-3 px-4 sm:px-6 pb-8 pt-4 md:grid-cols-2 pc:grid-cols-3">
         {RERUN_CANDIDATES.map((candidate) => (
           <Link
             key={candidate.id}
             href={`/election/2026/candidates/${candidate.id}`}
-            className="rounded-xl border border-mirai-border bg-card p-4 transition-[border-color,box-shadow,transform] duration-200 hover:-translate-y-[3px] hover:border-primary hover:shadow-election-card-hover"
+            className="flex flex-col rounded-xl border border-mirai-border bg-card p-4 transition-[border-color,box-shadow,transform] duration-200 hover:-translate-y-[3px] hover:border-primary hover:shadow-election-card-hover"
           >
             <div className="flex items-center gap-3">
               <CandidateNumber no={candidate.no} />
@@ -267,21 +267,24 @@ export function ElectionTopView({ phase, questionsSlug }: Props) {
                 再選挙への出馬の意向：{formatRerunReport(candidate.rerun)}
               </p>
             )}
-            <div className="mt-3 flex items-center justify-between gap-2 border-t border-mirai-surface-muted pt-2.5">
-              <span className="text-[11px] text-mirai-text-muted">
-                {ISSUES.length}分野のうち {countStatedIssues(candidate)}
-                分野で言及あり
-              </span>
-              <span className="flex items-center gap-1 text-xs font-bold text-primary-accent">
-                詳しく見る
-                <ArrowRight className="size-3.5" />
-              </span>
+            {/* カードの高さがそろう幅では、下端に寄せる */}
+            <div className="mt-3 flex flex-1 items-end">
+              <div className="flex w-full items-center justify-between gap-2 border-t border-mirai-surface-muted pt-2.5">
+                <span className="text-[11px] text-mirai-text-muted">
+                  {ISSUES.length}分野のうち {countStatedIssues(candidate)}
+                  分野で言及あり
+                </span>
+                <span className="flex items-center gap-1 text-xs font-bold text-primary-accent">
+                  詳しく見る
+                  <ArrowRight className="size-3.5" />
+                </span>
+              </div>
             </div>
           </Link>
         ))}
 
         {isBeforeKokuji && (
-          <div className="rounded-xl border-[1.5px] border-dashed border-mirai-border bg-mirai-surface px-4.5 py-5 text-center">
+          <div className="flex flex-col justify-center rounded-xl border-[1.5px] border-dashed border-mirai-border bg-mirai-surface px-4.5 py-5 text-center">
             <p className="text-[13px] font-bold text-mirai-text-secondary">
               ほかの出馬表明を待っています
             </p>
@@ -361,12 +364,12 @@ export function ElectionTopView({ phase, questionsSlug }: Props) {
           title="争点で比べる"
           description={`分野を選ぶと、全${noun}の立場を横並びで確認できます。`}
         />
-        <div className="mt-4 overflow-hidden rounded-xl border border-mirai-border bg-card">
+        <div className="mt-4 overflow-hidden rounded-xl border border-mirai-border bg-card pc:grid pc:grid-cols-2">
           {ISSUES.map((issue) => (
             <Link
               key={issue.id}
               href={`/election/2026/issues/${issue.id}`}
-              className="flex items-center gap-3.5 border-b border-mirai-surface-grouped px-4 py-[15px] transition-colors last:border-b-0 hover:bg-mirai-surface"
+              className="flex items-center gap-3.5 border-b border-mirai-surface-grouped px-4 py-[15px] transition-colors last:border-b-0 hover:bg-mirai-surface pc:odd:border-r pc:nth-last-2:odd:border-b-0"
             >
               <span className="w-[22px] shrink-0 font-lexend text-[10px] font-bold tracking-[0.06em] text-primary">
                 {issue.no}
@@ -436,7 +439,7 @@ export function ElectionTopView({ phase, questionsSlug }: Props) {
           title="争点の背景を、市議会の記録から読む"
           description="交通・再開発・財政などの論点は、選挙より前から市議会で審議されています。公約の言葉と、実際に何が決まってきたかを合わせて確認できます。"
         />
-        <div className="mt-4 grid gap-2 sm:grid-cols-2">
+        <div className="mt-4 grid gap-2 sm:grid-cols-2 pc:grid-cols-3">
           {siteLinks.map((link) => (
             <Link
               key={link.href}
