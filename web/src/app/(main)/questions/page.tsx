@@ -1,12 +1,9 @@
-import { notFound, redirect } from "next/navigation";
-import { getActiveCouncilSession } from "@/features/council-sessions/server/loaders/get-active-council-session";
+import { redirect } from "next/navigation";
+import { getLatestSessionWithQuestions } from "@/features/general-questions/server/loaders/get-latest-session-with-questions";
 
+/** 一般質問の入口。質問を公開済みの最新の定例会へ移動する */
 export default async function QuestionsPage() {
-  const session = await getActiveCouncilSession();
+  const slug = await getLatestSessionWithQuestions();
 
-  if (!session) {
-    notFound();
-  }
-
-  redirect(`/sessions/${session.slug}/questions`);
+  redirect(slug ? `/sessions/${slug}/questions` : "/sessions");
 }

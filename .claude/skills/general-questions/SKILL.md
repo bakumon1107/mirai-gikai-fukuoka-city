@@ -14,6 +14,12 @@ description: 一般質問機能の設計・データ管理・UI決定事項の�
 - `buildTopicGroups()` でトピックを9カテゴリに自動分類
 - 市の答弁を先に・大きく表示（課題より結果を前面に）
 - 「質疑の詳細→」で個人ページへ遷移
+- **「今回の3行まとめ」と各テーマの3行サマリーは消さない**（2027-01-01 確定。福岡県版の画面にはこれが無いので、画面ごと移植しない）
+
+**議員別表示**を `?view=members` で切り替えられる（2027-01-01 追加。最初に開くのはテーマ別）。
+
+- `SessionMembersView`。会派ごとに議員のカードを並べる（人数の多い順、無所属・会派の記載なしは最後）
+- `/questions` は、質問を公開済みの最新の会期へリダイレクトする（開催中の会期ではない）
 
 ### 個人詳細ページ `/questions/[id]`
 **要約のみを表示し、全文は市議会の公式会議録を参照してもらう**（2026-12-28 確定。原文切り替えトグルは廃止）。
@@ -57,7 +63,9 @@ web/src/features/general-questions/
 │   │   ├── get-general-question-by-id.ts
 │   │   └── get-latest-session-with-questions.ts  # トップページバナー用
 │   └── components/
+│       ├── session-questions-page.tsx          # 一覧ページ本体（テーマ別／議員別の切り替え）
 │       ├── session-topics-view.tsx             # テーマ別一覧（採用デザイン）
+│       ├── session-members-view.tsx            # 議員別一覧
 │       └── general-question-list.tsx           # 旧リスト（未使用）
 └── client/
     └── components/

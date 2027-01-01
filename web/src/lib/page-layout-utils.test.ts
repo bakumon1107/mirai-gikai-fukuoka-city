@@ -5,7 +5,28 @@ import {
   isInterviewPage,
   isInterviewSection,
   isMainPage,
+  isWidePage,
 } from "./page-layout-utils";
+
+describe("isWidePage", () => {
+  it.each([
+    "/sessions/r8-4/questions",
+    "/jimu-jigyo",
+    "/jimu-jigyo/r7",
+    "/jimu-jigyo/r7/some-id",
+  ])("幅広にする: %s", (path) => {
+    expect(isWidePage(path)).toBe(true);
+  });
+
+  it.each([
+    "/faq",
+    "/terms",
+    "/bills/abc-123",
+    "/jimu-jigyo-other",
+  ])("700pxのままにする: %s", (path) => {
+    expect(isWidePage(path)).toBe(false);
+  });
+});
 
 describe("isMainPage", () => {
   it("returns true for the top page", () => {

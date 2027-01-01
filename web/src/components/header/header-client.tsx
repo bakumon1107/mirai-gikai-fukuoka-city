@@ -1,14 +1,15 @@
 "use client";
 
+import { Search } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Search } from "lucide-react";
+import { DesktopNav } from "@/components/layouts/navigation/desktop-nav";
+import { siteConfig } from "@/config/site.config";
 import { DifficultySelector } from "@/features/bill-difficulty/client/components/difficulty-selector";
 import type { DifficultyLevelEnum } from "@/features/bill-difficulty/shared/types";
 import { InterviewHeaderActions } from "@/features/interview-session/client/components/interview-header-actions";
 import { isInterviewPage, isMainPage } from "@/lib/page-layout-utils";
-import { siteConfig } from "@/config/site.config";
 import { HamburgerMenu } from "./hamburger-menu";
 
 interface HeaderClientProps {
@@ -44,6 +45,9 @@ export function HeaderClient({ difficultyLevel }: HeaderClientProps) {
               </div>
             </Link>
           </div>
+
+          {/* インタビュー中は操作ボタンと並ぶため出さない */}
+          {!showInterviewActions && <DesktopNav />}
 
           {/* Navigation */}
           <nav
