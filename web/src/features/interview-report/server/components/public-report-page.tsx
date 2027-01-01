@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getBillDetailLink } from "@/features/interview-config/shared/utils/interview-links";
+import { cn } from "@/lib/utils";
 import { ReportContent } from "../../shared/components/report-content";
 import { parseOpinions } from "../../shared/utils/format-utils";
 import { calculateDuration } from "../../shared/utils/report-utils";
@@ -41,8 +42,13 @@ export async function PublicReportPage({ reportId }: PublicReportPageProps) {
         </div>
       )}
 
-      {/* ヘッダーセクション */}
-      <div className="px-4 pt-8 pb-4">
+      {/* ヘッダーセクション（画像が無いときは、スマホ幅で固定ヘッダーに隠れないよう上余白を広げる） */}
+      <div
+        className={cn(
+          "px-4 pt-8 pb-4",
+          !data.bill.thumbnail_url && "max-md:pt-24"
+        )}
+      >
         <div className="flex flex-col items-center gap-2">
           <h1 className="text-2xl font-bold text-center text-gray-800">
             インタビューレポート
