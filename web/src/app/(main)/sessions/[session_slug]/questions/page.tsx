@@ -1,15 +1,14 @@
-import { ChevronLeft } from "lucide-react";
-import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Container } from "@/components/layouts/container";
 import { siteConfig } from "@/config/site.config";
 import { getCouncilSessionBySlug } from "@/features/council-sessions/server/loaders/get-council-session-by-slug";
-import { SessionTopicsView } from "@/features/general-questions/server/components/session-topics-view";
+import { SessionQuestionsPage } from "@/features/general-questions/server/components/session-questions-page";
 import { getGeneralQuestionOverviewBySession } from "@/features/general-questions/server/loaders/get-general-question-overview-by-session";
 import { getGeneralQuestionsBySession } from "@/features/general-questions/server/loaders/get-general-questions-by-session";
+import { parseQuestionsView } from "@/features/general-questions/shared/utils/group-questions-by-member";
 
 type Props = {
   params: Promise<{ session_slug: string }>;
+  searchParams: Promise<{ view?: string | string[] }>;
 };
 
 export async function generateMetadata({ params }: Props) {
@@ -26,8 +25,11 @@ export async function generateMetadata({ params }: Props) {
   };
 }
 
-export default async function SessionQuestionsPage({ params }: Props) {
-  const { session_slug } = await params;
+export default async function Page({ params, searchParams }: Props) {
+  const [{ session_slug }, { view }] = await Promise.all([
+    params,
+    searchParams,
+  ]);
   const session = await getCouncilSessionBySlug(session_slug);
 
   if (!session) {
@@ -40,25 +42,12 @@ export default async function SessionQuestionsPage({ params }: Props) {
   ]);
 
   return (
-    <Container className="py-8">
-      <div className="mb-4">
-        <Link
-          href="/"
-          className="inline-flex items-center gap-1 text-sm text-mirai-text-secondary hover:text-mirai-text"
-        >
-          <ChevronLeft className="w-4 h-4" />
-          トップに戻る
-        </Link>
-      </div>
-      <div className="mb-6">
-        <h1 className="text-2xl font-bold text-mirai-text">
-          {session.name}の一般質問
-        </h1>
-        <p className="mt-2 text-sm text-mirai-text-secondary">
-          議員が問い、市が答えた。あなたの暮らしに関わる取り組みをテーマ別にまとめました。
-        </p>
-      </div>
-      <SessionTopicsView questions={questions} overview={overview} />
-    </Container>
+    <SessionQuestionsPage
+      sessionName={session.name}
+      sessionSlug={session_slug}
+      questions={questions}
+      overview={overview}
+      view={parseQuestionsView(view)}
+    />
   );
 }

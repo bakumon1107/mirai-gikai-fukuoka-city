@@ -211,7 +211,7 @@ function ThemeAccordionItem({
       </Button>
       {isOpen && (
         <div id={panelId} className="px-4 pb-4 pt-1">
-          <div className="grid gap-3 sm:grid-cols-2">
+          <div className="grid gap-3 sm:grid-cols-2 pc:grid-cols-3">
             {group.entries.map((entry, i) => (
               <TopicCard
                 key={`${entry.title}-${i}`}
