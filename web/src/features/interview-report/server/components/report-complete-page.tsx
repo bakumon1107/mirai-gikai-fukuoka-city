@@ -7,6 +7,7 @@ import { PublicStatusSection } from "@/features/interview-report/client/componen
 import { getInterviewReportById } from "@/features/interview-report/server/loaders/get-interview-report-by-id";
 import { getAuthenticatedUser } from "@/features/interview-session/server/utils/verify-session-ownership";
 import { getInterviewMessages } from "@/features/interview-session/server/loaders/get-interview-messages";
+import { cn } from "@/lib/utils";
 import { ExpertRegistrationSection } from "../../client/components/expert-registration-section";
 import { ReportContent } from "../../shared/components/report-content";
 import { isExpertRegistrationTargetRole } from "../../shared/utils/expert-registration-validation";
@@ -70,8 +71,13 @@ export async function ReportCompletePage({
         </div>
       )}
 
-      {/* ヘッダーセクション */}
-      <div className="bg-white rounded-b-[32px] px-4 py-8">
+      {/* ヘッダーセクション（画像が無いときは、スマホ幅で固定ヘッダーに隠れないよう上余白を広げる） */}
+      <div
+        className={cn(
+          "bg-white rounded-b-[32px] px-4 py-8",
+          !bill.thumbnail_url && "max-md:pt-24"
+        )}
+      >
         <div className="flex flex-col items-center gap-4">
           {/* 完了イラスト */}
           <Image
