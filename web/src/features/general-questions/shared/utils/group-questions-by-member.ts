@@ -38,10 +38,19 @@ export function parseQuestionsView(
 export function groupQuestionsByMember(
   questions: GeneralQuestion[]
 ): PartyGroup[] {
+  // 会派の記載がない質問は、同じ議員の別の質問に会派があればそれを使う
+  const knownParties = new Map<string, string>();
+  for (const { questioner_name, questioner_party } of questions) {
+    const party = questioner_party?.trim();
+    if (party && !knownParties.has(questioner_name)) {
+      knownParties.set(questioner_name, party);
+    }
+  }
+
   const parties = new Map<string, Map<string, GeneralQuestion[]>>();
 
   for (const question of questions) {
-    const party = question.questioner_party?.trim() || NO_PARTY_LABEL;
+    const party = knownParties.get(question.questioner_name) ?? NO_PARTY_LABEL;
     const members = parties.get(party) ?? new Map<string, GeneralQuestion[]>();
     const own = members.get(question.questioner_name) ?? [];
     own.push(question);

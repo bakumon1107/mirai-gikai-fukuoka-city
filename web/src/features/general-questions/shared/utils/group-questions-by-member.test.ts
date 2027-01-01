@@ -62,6 +62,16 @@ describe("groupQuestionsByMember", () => {
     expect(groups[0].members[0].questions.map((q) => q.id)).toEqual(["1", "2"]);
   });
 
+  it("会派の記載が片方だけない議員も1人にまとめる", () => {
+    const groups = groupQuestionsByMember([
+      question("1", "山田", null),
+      question("2", "山田", "A会"),
+    ]);
+    expect(groups.map((g) => g.party)).toEqual(["A会"]);
+    expect(groups[0].members).toHaveLength(1);
+    expect(groups[0].members[0].questions.map((q) => q.id)).toEqual(["1", "2"]);
+  });
+
   it("質問がなければ空を返す", () => {
     expect(groupQuestionsByMember([])).toEqual([]);
   });
