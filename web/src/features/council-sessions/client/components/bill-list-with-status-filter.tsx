@@ -76,10 +76,10 @@ export function BillListWithStatusFilter({ bills }: Props) {
           該当する議案がありません
         </p>
       ) : (
-        <div className="flex flex-col gap-3">
+        <div className="grid gap-3 md:grid-cols-2 pc:grid-cols-3">
           {filteredBills.map((bill) => (
             <Link key={bill.id} href={`/bills/${bill.id}`}>
-              <CompactBillCard bill={bill} />
+              <CompactBillCard bill={bill} className="h-full" />
             </Link>
           ))}
         </div>

@@ -4,7 +4,8 @@ import { siteConfig } from "@/config/site.config";
 
 export function Hero() {
   return (
-    <div className="relative w-full h-[80vh] min-h-[400px] md:h-[70vh]">
+    // 元画像が縦長（402×670px）のため、横に広いPC幅では高さを抑えて拡大の粗さを目立たせない
+    <div className="relative w-full h-[80vh] min-h-[400px] md:h-[70vh] pc:h-[46vh]">
       <Image
         src="/img/hero_background.png"
         alt={siteConfig.councilName}
@@ -14,8 +15,8 @@ export function Hero() {
         sizes="100vw"
         quality={85}
       />
-      <div className="absolute bottom-[30vh] left-0 right-0 py-4">
-        <Container>
+      <div className="absolute bottom-[30vh] pc:bottom-[14vh] left-0 right-0 py-4">
+        <Container wide>
           <p className="font-bold text-xl md:text-2xl leading-relaxed">
             いま{siteConfig.councilName}で議論されていること <br />
             やさしい言葉で説明します

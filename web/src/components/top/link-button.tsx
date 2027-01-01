@@ -26,7 +26,8 @@ export function LinkButton({
     <Button
       asChild
       variant="outline"
-      className="w-fit rounded-full px-6 py-3 h-auto"
+      // 長いラベルがスマホの画面幅からはみ出さないよう、折り返しを許す
+      className="h-auto w-fit max-w-full whitespace-normal rounded-full px-6 py-3"
     >
       <a href={href} target={target} rel={rel}>
         <Image

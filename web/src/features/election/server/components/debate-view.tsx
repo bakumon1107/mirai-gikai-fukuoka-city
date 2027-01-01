@@ -333,7 +333,7 @@ function AnswerList({
 }) {
   const sorted = sortByCandidateOrder(statements, CANDIDATE_ORDER);
   return (
-    <ul className="px-0.5">
+    <ul className="px-0.5 pc:grid pc:grid-cols-2 pc:gap-x-6">
       {sorted.map((statement) => (
         <StatementRow
           key={`${statement.candidateId}-${statement.time}`}
@@ -377,7 +377,7 @@ function InterviewsSection({ debate }: { debate: Debate }) {
         title="事前インタビュー"
         description="討論会の前に、同じチャンネルで一人ずつ「なんで立候補するんですか？」と聞いたインタビューが配信されています。こちらでは要約せず、動画へのリンクのみ載せています。"
       />
-      <ul className="mt-4 grid gap-1.5 sm:grid-cols-2">
+      <ul className="mt-4 grid gap-1.5 sm:grid-cols-2 pc:grid-cols-3">
         {links.map((link) => (
           <li key={link.candidateId}>
             <a
@@ -491,55 +491,60 @@ function Overview({
 
       <InterviewsPointer debate={debate} />
 
-      <h3 className="mt-6 text-[13.5px] font-bold text-mirai-text">進行</h3>
-      <ol className="mt-2.5 flex flex-col gap-2">
-        {debate.segments.map((segment, index) => (
-          <li
-            key={segment.label}
-            className="flex items-start gap-3 rounded-[10px] border border-mirai-border px-3.5 py-3"
-          >
-            <span className="w-5 shrink-0 font-lexend text-[11px] font-bold text-primary">
-              {index + 1}
-            </span>
-            <span className="min-w-0 flex-1">
-              <span className="block text-[12.5px] font-bold text-mirai-text">
-                {segment.label}
-              </span>
-              <span className="mt-0.5 block text-[11px] leading-[1.7] text-mirai-text-subtle">
-                {segment.detail}
-              </span>
-            </span>
-            <VideoTimeLink videoUrl={debate.videoUrl} time={segment.time} />
-          </li>
-        ))}
-      </ol>
-      {debate.moderatorPolicy && (
-        <p className="mt-3 flex flex-wrap items-center gap-2 text-[11.5px] leading-[1.8] text-mirai-text-subtle">
-          司会の方針：{debate.moderatorPolicy.text}
-          <VideoTimeLink
-            videoUrl={debate.videoUrl}
-            time={debate.moderatorPolicy.time}
-          />
-        </p>
-      )}
-
-      <h3 className="mt-6 text-[13.5px] font-bold text-mirai-text">目次</h3>
-      <ul className="mt-2.5 overflow-hidden rounded-xl border border-mirai-border">
-        <TocItem href="#takashima" no="—" label="高島市政の評価" />
-        {debate.questions.map((question) => (
-          <TocItem
-            key={question.no}
-            href={`#${debateQuestionAnchor(question)}`}
-            no={question.no}
-            label={question.title}
-            sub={`提起：${question.proposerIds.map(candidateName).join("・")}`}
-          />
-        ))}
-        <TocItem href="#messages" no="—" label="最後のメッセージ" />
-        {interviewLinksFor(debate).length > 0 && (
-          <TocItem href="#interviews" no="—" label="事前インタビュー" />
-        )}
-      </ul>
+      <div className="pc:grid pc:grid-cols-2 pc:gap-6">
+        <div>
+          <h3 className="mt-6 text-[13.5px] font-bold text-mirai-text">進行</h3>
+          <ol className="mt-2.5 flex flex-col gap-2">
+            {debate.segments.map((segment, index) => (
+              <li
+                key={segment.label}
+                className="flex items-start gap-3 rounded-[10px] border border-mirai-border px-3.5 py-3"
+              >
+                <span className="w-5 shrink-0 font-lexend text-[11px] font-bold text-primary">
+                  {index + 1}
+                </span>
+                <span className="min-w-0 flex-1">
+                  <span className="block text-[12.5px] font-bold text-mirai-text">
+                    {segment.label}
+                  </span>
+                  <span className="mt-0.5 block text-[11px] leading-[1.7] text-mirai-text-subtle">
+                    {segment.detail}
+                  </span>
+                </span>
+                <VideoTimeLink videoUrl={debate.videoUrl} time={segment.time} />
+              </li>
+            ))}
+          </ol>
+          {debate.moderatorPolicy && (
+            <p className="mt-3 flex flex-wrap items-center gap-2 text-[11.5px] leading-[1.8] text-mirai-text-subtle">
+              司会の方針：{debate.moderatorPolicy.text}
+              <VideoTimeLink
+                videoUrl={debate.videoUrl}
+                time={debate.moderatorPolicy.time}
+              />
+            </p>
+          )}
+        </div>
+        <div>
+          <h3 className="mt-6 text-[13.5px] font-bold text-mirai-text">目次</h3>
+          <ul className="mt-2.5 overflow-hidden rounded-xl border border-mirai-border">
+            <TocItem href="#takashima" no="—" label="高島市政の評価" />
+            {debate.questions.map((question) => (
+              <TocItem
+                key={question.no}
+                href={`#${debateQuestionAnchor(question)}`}
+                no={question.no}
+                label={question.title}
+                sub={`提起：${question.proposerIds.map(candidateName).join("・")}`}
+              />
+            ))}
+            <TocItem href="#messages" no="—" label="最後のメッセージ" />
+            {interviewLinksFor(debate).length > 0 && (
+              <TocItem href="#interviews" no="—" label="事前インタビュー" />
+            )}
+          </ul>
+        </div>
+      </div>
     </section>
   );
 }
@@ -615,7 +620,7 @@ function TakashimaSection({ debate }: { debate: Debate }) {
           time={debate.takashima.time}
         />
       </div>
-      <div className="mt-2 flex flex-col gap-2.5">
+      <div className="mt-2 grid gap-2.5 pc:grid-cols-2">
         {answers.map((answer) => (
           <div
             key={answer.candidateId}
@@ -852,7 +857,7 @@ function CandidateStatements({
           <ArrowUpRight className="size-3" />
         </a>
       )}
-      <ol className="mt-4 flex flex-col gap-2">
+      <ol className="mt-4 grid gap-2 pc:grid-cols-2">
         {items.map((item) => (
           <li
             key={`${item.section}-${item.role}-${item.statement.time}`}

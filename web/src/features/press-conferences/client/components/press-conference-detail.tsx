@@ -1,6 +1,7 @@
 "use client";
 
 import { ExternalLink, FileText, Mic, PlayCircle } from "lucide-react";
+import { PageToc, SidebarLayout } from "@/components/layouts/sidebar-layout";
 import type { PressConference } from "../../shared/types";
 import { QaItem } from "./qa-item";
 
@@ -48,75 +49,108 @@ export function PressConferenceDetail({ pressConference }: Props) {
         )}
       </div>
 
-      {/* 市からの発表（発表案件がない会見では非表示） */}
-      {announcements.length > 0 && (
-        <section className="flex flex-col gap-4">
-          <div className="flex items-center gap-2">
-            <span className="text-xl">📣</span>
-            <h2 className="text-base font-bold text-mirai-text">
-              市からの発表
-            </h2>
-            <span className="text-xs text-mirai-text-muted bg-mirai-surface-muted rounded-full px-2 py-0.5">
-              {announcements.length}件
-            </span>
+      <SidebarLayout
+        sidebar={
+          <div className="flex flex-col gap-4">
+            {announcements.length > 0 && (
+              <PageToc
+                title="市からの発表"
+                items={announcements.map((item, i) => ({
+                  id: `announcement-${i + 1}`,
+                  label: item.title,
+                }))}
+              />
+            )}
+            {qaItems.length > 0 && (
+              <PageToc
+                title="記者との質疑応答"
+                items={qaItems.map((item, i) => ({
+                  id: `qa-${i + 1}`,
+                  label: item.title,
+                }))}
+              />
+            )}
           </div>
-          <div className="flex flex-col gap-3">
-            {announcements.map((item, i) => (
-              <div
-                key={item.id}
-                className="bg-white rounded-2xl border-l-4 border-primary shadow-sm px-5 py-4 flex flex-col gap-2"
-              >
-                <div className="flex items-start gap-3">
-                  <span className="flex-shrink-0 mt-0.5 w-6 h-6 rounded-full bg-mirai-gradient-start text-primary-accent text-xs font-bold flex items-center justify-center">
-                    {i + 1}
-                  </span>
-                  <h3 className="text-sm font-bold text-mirai-text">
-                    {item.title}
-                  </h3>
-                </div>
-                {item.summary && (
-                  <p className="text-sm text-mirai-text-secondary leading-relaxed pl-9">
-                    {item.summary}
-                  </p>
-                )}
-                {item.materialUrl && (
-                  <a
-                    href={item.materialUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 text-xs font-medium text-primary-accent hover:underline pl-9 w-fit"
-                  >
-                    <FileText className="w-3.5 h-3.5" />
-                    配付資料（PDF）
-                    <ExternalLink className="w-3 h-3 opacity-70" />
-                  </a>
-                )}
+        }
+      >
+        <div className="flex flex-col gap-8">
+          {/* 市からの発表（発表案件がない会見では非表示） */}
+          {announcements.length > 0 && (
+            <section className="flex flex-col gap-4">
+              <div className="flex items-center gap-2">
+                <span className="text-xl">📣</span>
+                <h2 className="text-base font-bold text-mirai-text">
+                  市からの発表
+                </h2>
+                <span className="text-xs text-mirai-text-muted bg-mirai-surface-muted rounded-full px-2 py-0.5">
+                  {announcements.length}件
+                </span>
               </div>
-            ))}
-          </div>
-        </section>
-      )}
+              <div className="flex flex-col gap-3">
+                {announcements.map((item, i) => (
+                  <div
+                    key={item.id}
+                    id={`announcement-${i + 1}`}
+                    className="scroll-mt-28 bg-white rounded-2xl border-l-4 border-primary shadow-sm px-5 py-4 flex flex-col gap-2"
+                  >
+                    <div className="flex items-start gap-3">
+                      <span className="flex-shrink-0 mt-0.5 w-6 h-6 rounded-full bg-mirai-gradient-start text-primary-accent text-xs font-bold flex items-center justify-center">
+                        {i + 1}
+                      </span>
+                      <h3 className="text-sm font-bold text-mirai-text">
+                        {item.title}
+                      </h3>
+                    </div>
+                    {item.summary && (
+                      <p className="text-sm text-mirai-text-secondary leading-relaxed pl-9">
+                        {item.summary}
+                      </p>
+                    )}
+                    {item.materialUrl && (
+                      <a
+                        href={item.materialUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 text-xs font-medium text-primary-accent hover:underline pl-9 w-fit"
+                      >
+                        <FileText className="w-3.5 h-3.5" />
+                        配付資料（PDF）
+                        <ExternalLink className="w-3 h-3 opacity-70" />
+                      </a>
+                    )}
+                  </div>
+                ))}
+              </div>
+            </section>
+          )}
 
-      {/* 質疑応答 */}
-      <section className="flex flex-col gap-4">
-        <div className="flex items-center gap-2">
-          <Mic className="w-5 h-5 text-primary-accent" />
-          <h2 className="text-base font-bold text-mirai-text">
-            記者との質疑応答
-          </h2>
-          <span className="text-xs text-mirai-text-muted bg-mirai-surface-muted rounded-full px-2 py-0.5">
-            {qaItems.length}件
-          </span>
+          {/* 質疑応答 */}
+          <section className="flex flex-col gap-4">
+            <div className="flex items-center gap-2">
+              <Mic className="w-5 h-5 text-primary-accent" />
+              <h2 className="text-base font-bold text-mirai-text">
+                記者との質疑応答
+              </h2>
+              <span className="text-xs text-mirai-text-muted bg-mirai-surface-muted rounded-full px-2 py-0.5">
+                {qaItems.length}件
+              </span>
+            </div>
+            <p className="text-xs text-mirai-text-muted -mt-2">
+              タップすると詳しいやりとりが読めます
+            </p>
+            <div className="flex flex-col gap-2">
+              {qaItems.map((item, i) => (
+                <QaItem
+                  key={item.id}
+                  id={`qa-${i + 1}`}
+                  item={item}
+                  defaultOpen={i === 0}
+                />
+              ))}
+            </div>
+          </section>
         </div>
-        <p className="text-xs text-mirai-text-muted -mt-2">
-          タップすると詳しいやりとりが読めます
-        </p>
-        <div className="flex flex-col gap-2">
-          {qaItems.map((item, i) => (
-            <QaItem key={item.id} item={item} defaultOpen={i === 0} />
-          ))}
-        </div>
-      </section>
+      </SidebarLayout>
     </div>
   );
 }

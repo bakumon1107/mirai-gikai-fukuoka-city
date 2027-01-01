@@ -76,27 +76,29 @@ export default async function Home() {
 
       {/* 市長記者会見バナー */}
       {latestPressConference && (
-        <Container className="pt-4">
+        <Container wide className="pt-4">
           <PressConferenceNoticeBanner
             pressConference={latestPressConference}
           />
         </Container>
       )}
 
-      {/* 一般質問バナー */}
-      {latestQuestionsSlug && (
-        <Container className="pt-6">
-          <GeneralQuestionsBanner sessionSlug={latestQuestionsSlug} />
+      {/* 一般質問・委員会バナー */}
+      {latestQuestionsSlug ? (
+        <Container wide className="pt-6">
+          <div className="grid gap-3 md:grid-cols-2">
+            <GeneralQuestionsBanner sessionSlug={latestQuestionsSlug} />
+            <CommitteeBanner />
+          </div>
+        </Container>
+      ) : (
+        <Container wide className="pt-3">
+          <CommitteeBanner />
         </Container>
       )}
 
-      {/* 委員会バナー */}
-      <Container className="pt-3">
-        <CommitteeBanner />
-      </Container>
-
       {/* 予算・事務事業評価・お金の使い道（まとめてアコーディオン） */}
-      <Container className="pt-3">
+      <Container wide className="pt-3">
         <BannerAccordion
           title="福岡市の予算・評価・お金の使い道"
           description="各局の重点施策、事務事業評価、財政の状況をまとめて見る"
@@ -110,7 +112,7 @@ export default async function Home() {
       </Container>
 
       {/* 議案一覧セクション */}
-      <Container className="">
+      <Container wide>
         <div className="py-10">
           <main className="flex flex-col gap-16">
             {/* 注目の議案セクション */}
@@ -124,7 +126,7 @@ export default async function Home() {
 
       {/* Archive セクション（過去の定例会・過去の予算・市長記者会見） */}
       <div className="bg-mirai-surface-muted py-10">
-        <Container>
+        <Container wide>
           <div className="flex flex-col gap-8">
             <PastSessionsSection
               sessions={pastSessions}
@@ -138,15 +140,17 @@ export default async function Home() {
         </Container>
       </div>
 
-      <Container>
+      <Container wide className="pc:grid pc:grid-cols-2 pc:gap-12">
         {/* みらい議会とは セクション */}
         <About />
 
-        {/* チームみらいについて セクション */}
-        <TeamMirai />
+        <div>
+          {/* チームみらいについて セクション */}
+          <TeamMirai />
 
-        {/* 免責事項 */}
-        <BillDisclaimer />
+          {/* 免責事項 */}
+          <BillDisclaimer />
+        </div>
       </Container>
 
       {/* チャット機能 */}

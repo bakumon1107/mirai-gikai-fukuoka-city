@@ -24,7 +24,7 @@ export function FeaturedBillSection({ bills }: FeaturedBillSectionProps) {
       </div>
 
       {/* 注目の議案カード */}
-      <div className="flex flex-col gap-4">
+      <div className="grid gap-4 md:grid-cols-2 pc:grid-cols-3">
         {bills.map((bill) => (
           <Link key={bill.id} href={`/bills/${bill.id}`}>
             <BillCard bill={bill} />

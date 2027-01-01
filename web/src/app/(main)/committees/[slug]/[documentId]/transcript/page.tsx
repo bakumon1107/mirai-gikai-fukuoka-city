@@ -25,7 +25,7 @@ export default async function CommitteeTranscriptPage({ params }: Props) {
   }
 
   return (
-    <Container clearHeader className="py-8">
+    <Container wide clearHeader className="py-8">
       <TranscriptView meeting={meeting} />
     </Container>
   );

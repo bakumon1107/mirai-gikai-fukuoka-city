@@ -41,7 +41,7 @@ export function ElectionBanner() {
   const newDebate = findNewDebate(DEBATES, now);
 
   return (
-    <Container className="pt-4">
+    <Container wide className="pt-4">
       <div className="overflow-hidden rounded-[14px] border border-primary-darkest/20 bg-mirai-gradient transition-[box-shadow,transform] duration-200 hover:-translate-y-0.5 hover:shadow-election-banner-hover">
         {/* 非公開時刻をまたいで先読み済みのページが表示されないよう prefetch しない */}
         <Link

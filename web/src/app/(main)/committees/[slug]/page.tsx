@@ -15,7 +15,7 @@ export default async function CommitteeArchivePage({ params }: Props) {
   }
 
   return (
-    <Container clearHeader className="py-8">
+    <Container wide clearHeader className="py-8">
       <CommitteeArchiveView meetings={meetings} />
     </Container>
   );

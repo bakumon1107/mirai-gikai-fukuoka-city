@@ -1,3 +1,4 @@
+import { PageToc, SidebarLayout } from "@/components/layouts/sidebar-layout";
 import type { CommitteeMeetingTopic, TopicExchange } from "../../shared/types";
 
 type Props = {
@@ -46,10 +47,21 @@ function Exchange({ exchange }: { exchange: TopicExchange }) {
 
 export function TopicExchanges({ topics }: Props) {
   return (
-    <div className="flex flex-col gap-8">
+    <SidebarLayout
+      sidebar={
+        <PageToc
+          title="議題"
+          items={topics.map((topic) => ({
+            id: `topic-${topic.topicOrder}`,
+            label: `${topic.topicOrder}. ${topic.title}`,
+          }))}
+        />
+      }
+    >
+      {/* PC幅では左の目次に置き換わる */}
       <nav
         aria-label="議題の目次"
-        className="rounded-2xl border border-mirai-border bg-white p-4"
+        className="mb-8 rounded-2xl border border-mirai-border bg-white p-4 pc:hidden"
       >
         <p className="mb-2 text-xs font-bold text-mirai-text-muted">議題</p>
         <ol className="flex flex-col gap-1.5">
@@ -72,7 +84,7 @@ export function TopicExchanges({ topics }: Props) {
           <section
             key={topic.id}
             id={`topic-${topic.topicOrder}`}
-            className="scroll-mt-24 flex flex-col gap-6"
+            className="scroll-mt-28 flex flex-col gap-6"
           >
             <h2 className="rounded-2xl bg-mirai-surface-grouped px-4 py-2 text-sm font-bold text-mirai-text leading-relaxed w-fit">
               {topic.topicOrder}. {topic.title}
@@ -87,6 +99,6 @@ export function TopicExchanges({ topics }: Props) {
           </section>
         ))}
       </div>
-    </div>
+    </SidebarLayout>
   );
 }

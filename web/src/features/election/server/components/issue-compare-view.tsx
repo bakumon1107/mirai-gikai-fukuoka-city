@@ -125,7 +125,7 @@ export function IssueCompareView({ issue, phase, questionsSlug }: Props) {
         )}
       </section>
 
-      <section className="flex flex-col gap-2.5 px-4 sm:px-6 pb-7">
+      <section className="grid gap-2.5 px-4 sm:px-6 pb-7 pc:grid-cols-2">
         {RERUN_CANDIDATES.map((candidate) => {
           const position = candidate.positions[issue.id];
           return (

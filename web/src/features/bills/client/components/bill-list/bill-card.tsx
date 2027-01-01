@@ -17,7 +17,7 @@ export function BillCard({ bill }: BillCardProps) {
   const submittedDate = resolveSubmittedDate(bill);
 
   return (
-    <Card className="border border-black hover:bg-muted/50 transition-colors relative overflow-hidden max-w-[634px]">
+    <Card className="border border-black hover:bg-muted/50 transition-colors relative h-full overflow-hidden">
       <div className="flex flex-col">
         {/* 注目バッジエリア */}
         {bill.is_featured && (
@@ -32,13 +32,13 @@ export function BillCard({ bill }: BillCardProps) {
 
         {/* サムネイル画像 */}
         {bill.thumbnail_url && (
-          <div className="relative w-full h-52 md:h-65">
+          <div className="relative w-full h-52">
             <Image
               src={bill.thumbnail_url}
               alt={bill.name}
               fill
               className="object-cover"
-              sizes="100vw"
+              sizes="(min-width: 1000px) 33vw, (min-width: 700px) 50vw, 100vw"
             />
           </div>
         )}

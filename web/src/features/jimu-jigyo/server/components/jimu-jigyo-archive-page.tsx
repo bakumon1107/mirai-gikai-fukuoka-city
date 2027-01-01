@@ -5,7 +5,7 @@ import { YEAR_METADATA } from "../loaders/load-jimu-jigyo-list";
 
 export function JimuJigyoArchivePage() {
   return (
-    <div className="max-w-3xl mx-auto px-4 py-8 space-y-6">
+    <div className="max-w-[1200px] mx-auto px-4 py-8 space-y-6">
       <div>
         <Link
           href="/"

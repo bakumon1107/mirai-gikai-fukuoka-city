@@ -1,4 +1,3 @@
-import { Container } from "@/components/layouts/container";
 import { siteConfig } from "@/config/site.config";
 import type { DifficultyLevelEnum } from "@/features/bill-difficulty/shared/types";
 import { InterviewLandingSection } from "@/features/interview-config/client/components/interview-landing-section";
@@ -38,7 +37,7 @@ export async function BillDetailLayout({
   );
 
   return (
-    <div className="container mx-auto pb-8 max-w-4xl">
+    <div className="mx-auto max-w-[1200px] pb-8 md:px-6 md:pt-8 lg:px-8">
       {/*
         テキスト選択機能とチャット連携の実装パターン:
         - BillContentはServer Componentのまま保持（SSRによる高速な初期レンダリング）
@@ -54,63 +53,65 @@ export async function BillDetailLayout({
           bill={bill}
           hasInterviewConfig={interviewConfig != null}
         />
-        <Container>
-          {/* 議案ステータス進捗 */}
-          <div className="my-8">
-            <BillStatusProgress
-              status={bill.status}
-              statusNote={bill.status_note}
-            />
-          </div>
-
-          <BillContent bill={bill} />
-          {discussions.length > 0 && (
+        {/* PC幅では、左に本文、右に各会派の賛否などを並べる */}
+        <div className="px-4 sm:px-6 md:px-0 pc:grid pc:grid-cols-[minmax(0,1fr)_340px] pc:gap-8">
+          <div className="min-w-0">
+            {/* 議案ステータス進捗 */}
             <div className="my-8">
-              <BillDiscussionsSection
-                discussions={discussions}
-                overviewPoints={bill.discussion_overview_points ?? []}
+              <BillStatusProgress
+                status={bill.status}
+                statusNote={bill.status_note}
               />
             </div>
-          )}
-        </Container>
+
+            <BillContent bill={bill} />
+            {discussions.length > 0 && (
+              <div className="my-8">
+                <BillDiscussionsSection
+                  discussions={discussions}
+                  overviewPoints={bill.discussion_overview_points ?? []}
+                />
+              </div>
+            )}
+            {siteConfig.features.aiInterview && interviewConfig != null && (
+              <div className="my-8">
+                <InterviewLandingSection
+                  billId={bill.id}
+                  estimatedDuration={interviewConfig.estimated_duration}
+                />
+              </div>
+            )}
+            {publicReportsResult.totalCount > 0 && (
+              <div className="my-8">
+                <BillInterviewOpinionsSection
+                  billId={bill.id}
+                  reports={publicReportsResult.reports}
+                  totalCount={publicReportsResult.totalCount}
+                />
+              </div>
+            )}
+          </div>
+          <div className="min-w-0">
+            {showStances && (
+              <div className="my-8">
+                <FactionStanceCard
+                  stances={bill.faction_stances ?? []}
+                  billStatus={bill.status}
+                />
+              </div>
+            )}
+            {/* シェアボタン */}
+            <div className="my-8">
+              <BillShareButtons bill={bill} />
+            </div>
+
+            {/* データの出典と免責事項 */}
+            <div className="my-8">
+              <BillDisclaimer />
+            </div>
+          </div>
+        </div>
       </BillDetailClient>
-
-      <Container>
-        {siteConfig.features.aiInterview && interviewConfig != null && (
-          <div className="my-8">
-            <InterviewLandingSection
-              billId={bill.id}
-              estimatedDuration={interviewConfig.estimated_duration}
-            />
-          </div>
-        )}
-        {publicReportsResult.totalCount > 0 && (
-          <div className="my-8">
-            <BillInterviewOpinionsSection
-              billId={bill.id}
-              reports={publicReportsResult.reports}
-              totalCount={publicReportsResult.totalCount}
-            />
-          </div>
-        )}
-        {showStances && (
-          <div className="my-8">
-            <FactionStanceCard
-              stances={bill.faction_stances ?? []}
-              billStatus={bill.status}
-            />
-          </div>
-        )}
-        {/* シェアボタン */}
-        <div className="my-8">
-          <BillShareButtons bill={bill} />
-        </div>
-
-        {/* データの出典と免責事項 */}
-        <div className="my-8">
-          <BillDisclaimer />
-        </div>
-      </Container>
     </div>
   );
 }

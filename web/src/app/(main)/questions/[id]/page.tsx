@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Container } from "@/components/layouts/container";
+import { PageToc, SidebarLayout } from "@/components/layouts/sidebar-layout";
 import { OfficialMinutesReference } from "@/components/official-minutes-reference";
 import { siteConfig } from "@/config/site.config";
 import { getCouncilSessionById } from "@/features/council-sessions/server/loaders/get-council-session-by-id";
@@ -55,7 +56,7 @@ export default async function GeneralQuestionDetailPage({ params }: Props) {
     DAY_LABELS[question.session_day] ?? `第${question.session_day}日`;
 
   return (
-    <Container clearHeader className="py-8 max-w-2xl">
+    <Container wide clearHeader className="py-8">
       <div className="mb-4">
         <Link
           href={backHref}
@@ -83,20 +84,34 @@ export default async function GeneralQuestionDetailPage({ params }: Props) {
         </p>
       )}
 
-      {question.topics.length > 0 ? (
-        <QuestionChatView topics={question.topics} />
-      ) : (
-        <p className="text-sm text-mirai-text-muted">
-          質問と答弁の要約は準備中です。
-        </p>
-      )}
+      <SidebarLayout
+        sidebar={
+          question.topics.length > 1 && (
+            <PageToc
+              title="質問した項目"
+              items={question.topics.map((topic, i) => ({
+                id: `topic-${i}`,
+                label: topic.title,
+              }))}
+            />
+          )
+        }
+      >
+        {question.topics.length > 0 ? (
+          <QuestionChatView topics={question.topics} />
+        ) : (
+          <p className="text-sm text-mirai-text-muted">
+            質問と答弁の要約は準備中です。
+          </p>
+        )}
 
-      <div className="mt-8">
-        <OfficialMinutesReference
-          meetingCategory="本会議＜定例会＞"
-          target={`${session ? `${session.name}・` : ""}${dayLabel}の記録`}
-        />
-      </div>
+        <div className="mt-8">
+          <OfficialMinutesReference
+            meetingCategory="本会議＜定例会＞"
+            target={`${session ? `${session.name}・` : ""}${dayLabel}の記録`}
+          />
+        </div>
+      </SidebarLayout>
     </Container>
   );
 }

@@ -19,11 +19,24 @@ export function isMainPage(pathname: string): boolean {
 
 /**
  * 幅広ページ。中身は `<Container wide>`（1200px）などで包む。
- * 規約・よくあるご質問などの文章だけのページは、読みやすい700pxのままにする。
+ * 規約・よくあるご質問などの文章だけのページと、AIインタビュー・レポートの
+ * 画面は、読みやすい700pxのままにする。
  */
 const WIDE_PAGE_PATTERNS = [
-  // 定例会ごとの一般質問
-  /^\/sessions\/[^/]+\/questions$/,
+  /^\/$/,
+  /^\/search$/,
+  // 定例会一覧、定例会ごとの議案・一般質問
+  /^\/sessions(\/[^/]+\/(bills|questions))?$/,
+  // 議案の詳細（プレビューを含む）
+  /^(\/preview)?\/bills\/[^/]+$/,
+  // 一般質問の詳細
+  /^\/questions\/[^/]+$/,
+  // 委員会一覧、委員会ごとの開催日一覧、会議、質疑と答弁の要点
+  /^\/committees(\/|$)/,
+  /^\/press-conferences(\/|$)/,
+  /^\/budget(\/|$)/,
+  // 福岡市長選挙の特設ページ
+  /^\/election\/2026(\/|$)/,
   // 事務事業評価
   /^\/jimu-jigyo(\/|$)/,
 ];

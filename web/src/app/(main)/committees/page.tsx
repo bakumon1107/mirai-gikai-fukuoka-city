@@ -10,7 +10,7 @@ export default async function CommitteesPage() {
   const { archives, meetings } = await getCommitteeArchives();
 
   return (
-    <Container clearHeader className="py-8">
+    <Container wide clearHeader className="py-8">
       <CommitteesView archives={archives} meetings={meetings} />
     </Container>
   );

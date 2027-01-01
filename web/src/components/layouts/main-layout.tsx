@@ -29,7 +29,11 @@ export function MainLayout({ children }: MainLayoutProps) {
         // 中央に1列で置くページだけshadowを表示（インタビューページを除く）
         !isWide && !isInterview && "sm:shadow-lg",
         // TOPページと法案詳細ページのみ、チャットサイドバー用のオフセット
-        useSidebarLayout && "pc:mr-[500px] xl:ml-[calc(calc(100vw-1180px)/2)]"
+        useSidebarLayout &&
+          (isWide
+            ? // 幅広ページは左寄せにせず、チャット欄の分だけ右を空ける
+              "pc:mr-[500px] xl:mr-[calc(calc(100vw-1180px)/2+480px)]"
+            : "pc:mr-[500px] xl:ml-[calc(calc(100vw-1180px)/2)]")
       )}
     >
       {children}

@@ -15,13 +15,17 @@ import { pickMajorTopics } from "../../shared/utils/pick-major-topics";
 /** 「最近の委員会」カードに載せる主要トピックの最大件数 */
 const CARD_TOPIC_LIMIT = 5;
 
+/** 「最近の委員会」の件数。PC幅は3列×2段で6件、それより狭い幅は4件 */
+const LATEST_LIMIT = 4;
+const LATEST_LIMIT_PC = 6;
+
 type Props = {
   archives: CommitteeArchive[];
   meetings: CommitteeMeetingSummary[];
 };
 
 export function CommitteesView({ archives, meetings }: Props) {
-  const latestMeetings = meetings.slice(0, 4);
+  const latestMeetings = meetings.slice(0, LATEST_LIMIT_PC);
   const archivesByType = COMMITTEE_TYPE_ORDER.map((type) => ({
     type,
     archives: archives.filter((a) => getCommitteeTypeLabel(a.type) === type),
@@ -51,9 +55,14 @@ export function CommitteesView({ archives, meetings }: Props) {
         <>
           <section className="flex flex-col gap-4">
             <h2 className="text-lg font-bold text-mirai-text">最近の委員会</h2>
-            <ul className="grid gap-3 sm:grid-cols-2">
-              {latestMeetings.map((m) => (
-                <li key={m.id}>
+            <ul className="grid gap-3 sm:grid-cols-2 pc:grid-cols-3">
+              {latestMeetings.map((m, index) => (
+                <li
+                  key={m.id}
+                  className={
+                    index >= LATEST_LIMIT ? "hidden pc:block" : undefined
+                  }
+                >
                   <Link
                     href={`/committees/${m.committeeSlug}/${m.sourceDocumentId}`}
                     className="flex h-full flex-col rounded-2xl border border-mirai-border bg-white p-5 hover:border-primary/50 hover:shadow-md transition-all duration-200"
@@ -110,7 +119,7 @@ export function CommitteesView({ archives, meetings }: Props) {
               <h2 className="text-lg font-bold text-mirai-text">
                 {group.type}
               </h2>
-              <ul className="grid gap-3 sm:grid-cols-2">
+              <ul className="grid gap-3 sm:grid-cols-2 pc:grid-cols-3">
                 {group.archives.map((a) => (
                   <li key={a.slug}>
                     <Link

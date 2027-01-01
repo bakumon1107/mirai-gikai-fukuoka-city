@@ -20,12 +20,12 @@ export function BudgetOverviewList({
   }
 
   return (
-    <ul className="grid gap-4 sm:grid-cols-2">
+    <ul className="grid gap-4 sm:grid-cols-2 pc:grid-cols-3">
       {overviews.map((overview) => (
         <li key={overview.id}>
           <Link
             href={`/budget/${sessionSlug}/${overview.department_slug}`}
-            className="block bg-card rounded-lg border border-border p-5 hover:border-primary transition-colors"
+            className="block h-full bg-card rounded-lg border border-border p-5 hover:border-primary transition-colors"
           >
             <h2 className="font-bold text-mirai-text text-lg leading-snug">
               {overview.department_name}

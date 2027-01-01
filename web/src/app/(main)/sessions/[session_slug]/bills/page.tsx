@@ -45,7 +45,7 @@ export default async function SessionBillsRoute({
   const bills = await getSessionBills(session.id, difficultyLevel);
 
   return (
-    <Container clearHeader className="py-10">
+    <Container wide clearHeader className="py-10">
       <SessionBillsPage session={session} bills={bills} />
     </Container>
   );
